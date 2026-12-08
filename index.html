@@ -560,6 +560,14 @@ pre.cb{margin:0;padding:16px 18px;overflow:auto;color:#E6F3F8;font:14.5px/1.6 ui
 .wlun{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--brand);font-weight:600;font-size:14px}
 .wlun:hover{background:var(--tint)}
 @media (max-width:700px){.wlact{width:100%}.wlsel{flex:1;min-width:0}.wlfind{width:100%}}
+pre.cb code{display:block;counter-reset:ln}
+.cl{display:block;counter-increment:ln;white-space:pre;padding-left:2.6em;position:relative;min-height:1.6em}
+.cl:before{content:counter(ln);position:absolute;left:0;width:1.8em;text-align:right;color:#6F8E9D;user-select:none}
+.cbbox{max-width:760px;max-height:calc(100vh - 48px);overflow:auto}
+.cbwhy{margin:0 0 14px;font-size:15.5px;line-height:1.6}
+pre.cbm{border-radius:10px;margin:0 0 6px;background:#0F2530}
+.cbbox .cbpts{margin:0 0 12px}
+.cbbox .sumh3{margin:16px 0 10px}
 .tile{position:relative;padding:20px;display:flex;flex-direction:column;gap:18px}
 .tile.open{z-index:30}
 .tile .hd{display:flex;gap:14px;align-items:center}
@@ -1523,30 +1531,49 @@ function selAct(m){
 })();
 
 /* ---- code block with AI explanation ---- */
-S.cbe={};
 function codeFor(d,cur){
-  var P=d.prod, slug=P.replace(/[^A-Za-z0-9]+/g,''), v=docVer(d)||'2026.1', t=cur.title;
-  if(/system requirements/i.test(t)) return {lang:'PowerShell',code:'systeminfo | findstr /B /C:"OS Name" /C:"Total Physical Memory"',why:'Checks the operating system and the installed memory before you install '+P+'.',parts:[['systeminfo','Prints details about your computer, such as the Windows version and memory.'],['|','Passes that output on to the next command instead of showing it all.'],['findstr /B','Keeps only the lines that begin with the text you give it.'],['/C:"OS Name" /C:"Total Physical Memory"','The two lines to keep, so you can compare them with the requirements table.']]};
-  if(/install the software/i.test(t)) return {lang:'Command Prompt',code:'msiexec /i "'+slug+'_'+v+'_Setup.msi" /qn /norestart',why:'Installs '+P+' '+v+' silently, which is useful when you deploy to many computers.',parts:[['msiexec /i','Runs the Windows installer on the package that follows.'],['"'+slug+'_'+v+'_Setup.msi"','The installer file you downloaded from your account.'],['/qn','Quiet mode. No dialogs appear and no one needs to click Next.'],['/norestart','Does not restart the computer when the setup ends. Restart it yourself later.']]};
-  if(/activate/i.test(t)) return {lang:'Command Prompt',code:'LicenseManager.exe --add-license --key "XXXX-XXXX-XXXX-XXXX" --server "lic.example.com:27000"',why:'Adds a license from the command line. It does the same as the License Manager window.',parts:[['LicenseManager.exe','The tool that manages licenses for '+P+'.'],['--add-license','Tells it to add a new license.'],['--key "XXXX-…"','Your license key from the order confirmation. Replace the sample value.'],['--server "lic.example.com:27000"','The address and port of your network license server.']]};
-  if(/troubleshoot|solutions|symptoms|error|causes/i.test(t)) return {lang:'PowerShell',code:'Get-Content "$env:LOCALAPPDATA\\'+slug+'\\Logs\\install.log" -Tail 50',why:'Shows the last lines of the log file, where the error code is written.',parts:[['Get-Content','Reads a text file.'],['"$env:LOCALAPPDATA\\'+slug+'\\Logs\\install.log"','The log file in your user profile. The folder name follows your product.'],['-Tail 50','Shows only the last 50 lines, so you see the newest messages first.']]};
-  return {lang:'Command Prompt',code:slug.toLowerCase()+' --project "demo.proj" --run main --export "C:\\Reports\\summary.pdf"',why:'Runs the main command on a project and exports the result as a PDF, without opening the window.',parts:[[slug.toLowerCase(),'Starts '+P+' from the command line.'],['--project "demo.proj"','The project file to open.'],['--run main','Runs the main command on that project.'],['--export "C:\\Reports\\summary.pdf"','Saves the result as a PDF report at this path.']]};
+  var P=d.prod, slug=P.replace(/[^A-Za-z0-9]+/g,''), v=docVer(d)||'2026.1', t=cur.title, L=function(a){return a.join('\n');};
+  if(/system requirements/i.test(t)) return {lang:'PowerShell',code:L(['$os   = Get-CimInstance Win32_OperatingSystem','$ram  = [math]::Round($os.TotalVisibleMemorySize / 1MB)','$disk = (Get-PSDrive C).Free / 1GB','Write-Host "OS:      $($os.Caption)"','Write-Host "Memory:  $ram GB"','Write-Host ("Free C:  {0:N0} GB" -f $disk)','if ($ram -lt 16) { Write-Warning "Less than 16 GB of memory." }']),
+    why:'This script checks your computer against the requirements table before you install '+P+' '+v+'. It prints the operating system, the memory and the free disk space, and warns you if memory is too low.',
+    parts:[[1,1,'Reads details about the operating system and stores them in $os.'],[2,2,'Takes the installed memory (reported in KB) and converts it to GB.'],[3,3,'Reads the free space on drive C and converts it to GB.'],[4,4,'Prints the Windows version so you can compare it with the table.'],[5,5,'Prints the memory in GB.'],[6,6,'Prints the free disk space with no decimals.'],[7,7,'Shows a warning if memory is below the 16 GB minimum.']]};
+  if(/install the software/i.test(t)) return {lang:'Command Prompt',code:L(['@echo off','set INSTALLER='+slug+'_'+v+'_Setup.msi','set LOGFILE=%TEMP%\\'+slug+'_install.log','msiexec /i "%INSTALLER%" /qn /norestart /l*v "%LOGFILE%"','if %ERRORLEVEL% neq 0 echo Install failed. See %LOGFILE%','if %ERRORLEVEL% equ 0 echo Install finished.','pause']),
+    why:'This batch file installs '+P+' '+v+' silently, writes a log file, and tells you if the setup worked. It is useful when you install on many computers.',
+    parts:[[1,1,'Hides the commands themselves so only the messages show.'],[2,2,'Names the installer file you downloaded from your account.'],[3,3,'Chooses where the log file is saved, in the temporary folder.'],[4,4,'Runs the installer: /qn is quiet mode, /norestart skips the restart, /l*v writes a detailed log.'],[5,5,'If the installer returned an error code, prints a message with the log path.'],[6,6,'If the code is 0, prints that the install finished.'],[7,7,'Waits for a key press so the window does not close at once.']]};
+  if(/activate/i.test(t)) return {lang:'Command Prompt',code:L(['@echo off','set KEY=XXXX-XXXX-XXXX-XXXX','set SERVER=lic.example.com:27000','LicenseManager.exe --add-license --key "%KEY%" --server "%SERVER%"','LicenseManager.exe --activate','LicenseManager.exe --status','pause']),
+    why:'This script adds a license, activates it and shows its status. It does the same as the License Manager window, but from the command line.',
+    parts:[[1,1,'Hides the commands themselves so only the messages show.'],[2,2,'Your license key from the order confirmation. Replace the sample value.'],[3,3,'The address and port of your network license server.'],[4,4,'Adds the license to '+P+' using the key and the server above.'],[5,5,'Activates the license that was just added.'],[6,6,'Prints the license status. It should say Active.'],[7,7,'Waits for a key press so you can read the result.']]};
+  if(/troubleshoot|solutions|symptoms|error|causes/i.test(t)) return {lang:'PowerShell',code:L(['$log = "$env:LOCALAPPDATA\\'+slug+'\\Logs\\install.log"','if (Test-Path $log) {','    Get-Content $log -Tail 50 | Select-String "error|E-\\d{4}"','} else {','    Write-Host "No log file found."','}']),
+    why:'This script looks for the installation log and shows the lines that contain an error, so you can find the error code quickly.',
+    parts:[[1,1,'Builds the path to the log file in your user profile.'],[2,2,'Checks that the log file exists before reading it.'],[3,3,'Reads the last 50 lines and keeps only lines with the word error or a code such as E-1001.'],[4,5,'If there is no log file, prints a message instead.'],[6,6,'Ends the if / else block.']]};
+  return {lang:'Command Prompt',code:L(['@echo off','set PROJECT=demo.proj','set REPORT=C:\\Reports\\summary.pdf','pcdmis --project "%PROJECT%" --run main','pcdmis --project "%PROJECT%" --export "%REPORT%"','echo Report saved to %REPORT%']),
+    why:'This script runs the main command on a project and then exports the result as a PDF report, without you opening the window.',
+    parts:[[1,1,'Hides the commands themselves so only the messages show.'],[2,2,'The project file to work on.'],[3,3,'The path where the PDF report will be saved.'],[4,4,'Opens the project and runs the main command.'],[5,5,'Exports the result of the project to the report path.'],[6,6,'Prints where the report was saved.']]};
 }
-function cbExplainHtml(c,st){
-  if(!st) return '';
-  if(st==='load') return '<div class="cbex" id="cbex" role="status"><div class="sumsk"><span class="sr">Explaining the code…</span><i></i><i style="width:70%"></i><i style="width:85%"></i></div></div>';
-  return '<div class="cbex" id="cbex"><div class="cbexh">'+spark('#00526F',16)+'<b>AI explanation</b><span class="sugb">AI-generated</span></div><p>'+esc(c.why)+'</p><ul class="cbpts">'+c.parts.map(function(x){return '<li><code>'+esc(x[0])+'</code><span>'+esc(x[1])+'</span></li>';}).join('')+'</ul><p class="note">AI-generated. Check the command against the documentation before you run it.</p></div>';
-}
+function codeLines(code){ return code.split('\n').map(function(l){return '<span class="cl">'+(esc(l)||' ')+'</span>';}).join(''); }
 function codeBlock(d,cur,id,t){
-  var c=codeFor(d,cur), key=id+':'+t, st=S.cbe[key];
-  return '<div class="cbw"><div class="cbh"><span class="cbl">'+esc(c.lang)+'</span><span class="cbb"><button type="button" class="cbbtn" data-a="cbcopy">Copy</button><button type="button" class="cbbtn cbai" data-a="cbexp" data-k="'+esc(key)+'" aria-expanded="'+(!!st)+'" aria-controls="cbex">'+spark('currentColor',15)+(st==='done'?'Hide explanation':'Explain with AI')+'</button></span></div><pre class="cb" tabindex="0"><code>'+esc(c.code)+'</code></pre><div id="cbslot" aria-live="polite">'+cbExplainHtml(c,st)+'</div></div>';
+  var c=codeFor(d,cur);
+  return '<div class="cbw"><div class="cbh"><span class="cbl">'+esc(c.lang)+'</span><span class="cbb"><button type="button" class="cbbtn" data-a="cbcopy">Copy</button><button type="button" class="cbbtn cbai" data-a="cbexp" aria-haspopup="dialog">'+spark('currentColor',15)+'Explain with AI</button></span></div><pre class="cb" tabindex="0"><code>'+codeLines(c.code)+'</code></pre></div>';
 }
-function cbToggle(key){
-  var id=curDocId(), V=dvState(id), d=doc(id), c=codeFor(d,docTopics(d)[V.t]), slot=document.getElementById('cbslot'), btn=document.querySelector('.cbai'); if(!slot) return;
-  if(S.cbe[key]){ delete S.cbe[key]; slot.innerHTML=''; btn.setAttribute('aria-expanded','false'); btn.lastChild.textContent='Explain with AI'; return; }
-  S.cbe[key]='load'; slot.innerHTML=cbExplainHtml(c,'load'); btn.setAttribute('aria-expanded','true'); btn.lastChild.textContent='Hide explanation';
-  setTimeout(function(){ if(S.cbe[key]!=='load') return; S.cbe[key]='done'; var sl=document.getElementById('cbslot'); if(sl) sl.innerHTML=cbExplainHtml(c,'done'); },700);
+var CBRET=null;
+function cbBody(c){
+  return '<p class="cbwhy">'+esc(c.why)+'</p><pre class="cb cbm" tabindex="0"><code>'+codeLines(c.code)+'</code></pre><h3 class="sumh3">Line by line</h3><ul class="cbpts">'+c.parts.map(function(x){var lbl=x[0]===x[1]?'Line '+x[0]:'Lines '+x[0]+'–'+x[1]; return '<li><code>'+lbl+'</code><span>'+esc(x[2])+'</span></li>';}).join('')+'</ul><p class="note">AI-generated. Check the script against the documentation before you run it.</p>';
 }
+function cbToggle(){
+  if(document.getElementById('cbmodal')) return; CBRET=document.activeElement;
+  var id=curDocId(), d=doc(id), c=codeFor(d,docTopics(d)[dvState(id).t]);
+  var m=document.createElement('div'); m.id='cbmodal'; m.className='lgback';
+  m.innerHTML='<div class="lgbox cbbox" role="dialog" aria-modal="true" aria-labelledby="cbmt"><div class="lgh"><h2 id="cbmt" class="lgtitle" style="margin:0;font-size:22px;display:flex;align-items:center;gap:8px">'+spark('#00526F',20)+'AI explanation <span class="sugb">AI-generated</span></h2><button type="button" class="lgx" data-a="cbclose" aria-label="Close explanation">✕</button></div><div id="cbmbody" aria-live="polite"><div class="sumsk" role="status"><span class="sr">Explaining the code…</span><i></i><i></i><i style="width:70%"></i><i></i><i style="width:85%"></i></div></div></div>';
+  document.body.appendChild(m); var x=m.querySelector('[data-a=cbclose]'); if(x) x.focus();
+  setTimeout(function(){ var b=document.getElementById('cbmbody'); if(b) b.innerHTML=cbBody(c); },650);
+}
+function cbClose(){ var m=document.getElementById('cbmodal'); if(m) m.remove(); if(CBRET&&document.body.contains(CBRET)) CBRET.focus(); }
+document.addEventListener('keydown',function(e){
+  var m=document.getElementById('cbmodal'); if(!m||document.getElementById('lgmodal')) return;
+  if(e.key==='Escape'){ e.preventDefault(); e.stopImmediatePropagation(); cbClose(); return; }
+  if(e.key==='Tab'){ var f=[].slice.call(m.querySelectorAll('button,[tabindex="0"]')).filter(function(x){return !x.disabled&&x.offsetParent!==null;}); if(!f.length) return; var i=f.indexOf(document.activeElement); if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); } }
+},true);
+document.addEventListener('click',function(e){ var m=document.getElementById('cbmodal'); if(m&&e.target===m) cbClose(); },true);
+window.addEventListener('hashchange',function(){ var m=document.getElementById('cbmodal'); if(m) m.remove(); });
 
 /* ---- My Docs / Watchlist / Prefs ---- */
 S.md={cols:[{id:'c0',name:'Default collection',def:true,open:true,items:[]}],view:null,q:'',creating:false,sel:{},tab:'mine',n:1};
@@ -1954,8 +1981,9 @@ document.addEventListener('click',function(e){
     case 'mdmok': mdmOk(); break;
     case 'mdmpick': mdmPick(t.getAttribute('data-v')); break;
     case 'dfb': e.preventDefault(); var fbe=$('#fb'); if(fbe) fbe.scrollIntoView({behavior:'smooth',block:'center'}); break;
-    case 'cbcopy': var ct=document.querySelector('.cb code'); try{ navigator.clipboard.writeText(ct?ct.textContent:'').then(function(){toast('Code copied.');},function(){toast('Copy is blocked here.');}); }catch(x){ toast('Copy is blocked here.'); } break;
-    case 'cbexp': cbToggle(t.getAttribute('data-k')); break;
+    case 'cbcopy': var ct=document.querySelector('.cbw .cb code'); try{ navigator.clipboard.writeText(ct?[].map.call(ct.querySelectorAll('.cl'),function(x){return x.textContent;}).join('\n'):'').then(function(){toast('Code copied.');},function(){toast('Copy is blocked here.');}); }catch(x){ toast('Copy is blocked here.'); } break;
+    case 'cbexp': cbToggle(); break;
+    case 'cbclose': cbClose(); break;
     case 'mdtab': S.md.tab=t.getAttribute('data-t'); render(); break;
     case 'mdfind': S.md.q=($('#mdq')||{}).value||''; render(); var mq=$('#mdq'); if(mq){ mq.focus(); } break;
     case 'mdnew': openNewCol(); break;
