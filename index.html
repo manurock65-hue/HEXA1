@@ -1306,8 +1306,7 @@ function searchView(q,prod,ver){
     var SAVE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>';
     if(pscope) h+='<nav class="crumb scrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">/</span><a href="#/library">Library</a><span aria-hidden="true">/</span><b>'+esc(prod)+'</b></nav>';
     h+='<div class="rtool"><p class="note rcount">'+(fb?'No exact matches for “'+esc(q)+'”. Showing popular Hexagon documents instead (example results). ':'')+(total?'Showing page '+S.page+' of '+pages+' of '+total+' result'+(total===1?'':'s')+(q.trim()?' for “'+esc(q)+'”':''):'0 results')+'.</p>'
-     +'<div class="rtb"><button type="button" class="ic" data-a="tgsu" aria-pressed="'+(!S.noSu)+'" aria-label="Show SU GPT overview" title="SU GPT overview">'+BULB+'</button>'
-     +'<button type="button" class="ic" data-a="tgbm" aria-pressed="'+S.onlyBm+'" aria-label="Show bookmarked results only" title="Bookmarked only">'+STR+'</button>'
+     +'<div class="rtb"><button type="button" class="ic" data-a="tgbm" aria-pressed="'+S.onlyBm+'" aria-label="Show bookmarked results only" title="Bookmarked only">'+STR+'</button>'
      +'<button type="button" class="ic" data-a="savesrch" aria-label="Save this search" title="Save this search">'+SAVE+'</button>'
      +'<span class="menu-wrap"><button type="button" class="sortb" data-a="vmenu" data-n="sort" aria-haspopup="menu" aria-expanded="'+(S.menu==='sort')+'">Sort by: <b>'+SORTS[S.sort]+'</b> '+CHEV+'</button>'+sortMenu+'</span></div></div>';
   } else h+='<p class="note" style="margin:0">Type a keyword to search the documentation.</p>';
