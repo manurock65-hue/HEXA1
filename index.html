@@ -568,6 +568,16 @@ pre.cb code{display:block;counter-reset:ln}
 pre.cbm{border-radius:10px;margin:0 0 6px;background:#0F2530}
 .cbbox .cbpts{margin:0 0 12px}
 .cbbox .sumh3{margin:16px 0 10px}
+.mdit.mdpub.open{background:#fff}
+.mdchev2{transition:transform .15s}.mdit.open .mdchev2,.mdgoit[aria-expanded=true] .mdchev2{transform:rotate(90deg)}
+.mdpub .mdck{font-weight:400}
+.mdtree{background:#fff}
+.mdtop,.mdkid{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 4px 0 14px;border-bottom:0}
+.mdkid{min-height:42px;padding-left:44px}
+.mdcb{width:20px;height:20px;accent-color:#00526F;flex:none}
+.mdtl{flex:1;min-width:0;padding:10px 0;font-size:14.5px;line-height:1.35;color:#1E2A31;text-decoration:none}
+.mdtl:hover{color:var(--brand);text-decoration:underline}
+.mdkid .mdtl{font-size:13.5px;color:#4A5A63}
 .tile{position:relative;padding:20px;display:flex;flex-direction:column;gap:18px}
 .tile.open{z-index:30}
 .tile .hd{display:flex;gap:14px;align-items:center}
@@ -1576,7 +1586,7 @@ document.addEventListener('click',function(e){ var m=document.getElementById('cb
 window.addEventListener('hashchange',function(){ var m=document.getElementById('cbmodal'); if(m) m.remove(); });
 
 /* ---- My Docs / Watchlist / Prefs ---- */
-S.md={cols:[{id:'c0',name:'Default collection',def:true,open:true,items:[]}],view:null,q:'',creating:false,sel:{},tab:'mine',n:1};
+S.md={cols:[{id:'c0',name:'Default collection',def:true,open:false,items:[]}],ex:{},view:null,q:'',creating:false,sel:{},tab:'mine',n:1};
 function mdDef(){ for(var i=0;i<S.md.cols.length;i++) if(S.md.cols[i].def) return S.md.cols[i]; return S.md.cols[0]; }
 function mdHas(id){ return S.md.cols.some(function(c){return c.items.some(function(it){return it.doc===id;});}); }
 function mdCount(it){ var d=doc(it.doc); if(!d) return 0; var tp=docTopics(d); return it.topics.reduce(function(n,t){return n+1+(tp[t]?tp[t].kids.length:0);},0); }
@@ -1654,8 +1664,13 @@ function mdPanel(){
     var n=c.items.reduce(function(a,it){return a+mdCount(it);},0), mk='mdc:'+c.id, mo=S.menu===mk;
     h+='<div class="mdcol'+(c.open?' open':'')+'"><div class="mdch"><button type="button" class="mdcn" data-a="mdopen" data-id="'+c.id+'" aria-expanded="'+!!c.open+'"><span>'+esc(c.name)+(c.def?' <svg width="16" height="16" viewBox="0 0 24 24" fill="#00526F" stroke="#00526F" stroke-width="2" aria-label="Default"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>':'')+(n?' <b>('+n+')</b>':'')+'</span><svg class="mdchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
      +'<span class="menu-wrap"><button type="button" class="mddots" data-a="vmenu" data-n="'+mk+'" aria-haspopup="menu" aria-expanded="'+mo+'" aria-label="Options for '+esc(c.name)+'">⋮</button>'+(mo?'<div class="menu shm" role="menu" aria-label="Collection options">'+(c.def?'':'<button type="button" class="mi" role="menuitem" data-a="mddef" data-id="'+c.id+'">Set as default</button><button type="button" class="mi" role="menuitem" data-a="mddel" data-id="'+c.id+'">Delete collection</button>')+(c.def?'<span class="lbl" style="padding:8px 10px">This is your default collection</span>':'')+'</div>':'')+'</span></div>';
-    if(c.open){ h+='<div class="mdbody">'+(c.items.length?c.items.map(function(it){ var d=doc(it.doc); if(!d) return ''; var sk=c.id+'|'+it.doc, on=M.view&&M.view.col===c.id&&M.view.doc===it.doc;
-        return '<div class="mdit'+(on?' on':'')+'"><label class="mdck"><input type="checkbox" data-a="mdsel" data-k="'+esc(sk)+'"'+(M.sel[sk]?' checked':'')+' aria-label="Select '+esc(d.title)+'"><span>'+esc(d.title)+' <b>('+mdCount(it)+')</b></span></label><button type="button" class="mdgoit" data-a="mdview" data-id="'+c.id+'" data-d="'+esc(it.doc)+'" aria-label="Open '+esc(d.title)+' in My Docs">›</button></div>';
+    if(c.open){ h+='<div class="mdbody">'+(c.items.length?c.items.map(function(it){ var d=doc(it.doc); if(!d) return ''; var tp=docTopics(d), pk='pub|'+c.id+'|'+it.doc, pex=!!M.ex[pk], allSel=it.topics.length&&it.topics.every(function(t){return M.sel['t|'+c.id+'|'+it.doc+'|'+t];});
+        var out='<div class="mdit mdpub'+(pex?' open':'')+'"><label class="mdck"><input type="checkbox" data-a="mdsel" data-k="'+esc(pk)+'"'+(allSel?' checked':'')+' aria-label="Select '+esc(d.title)+'"><span>'+esc(d.title)+' <b>('+mdCount(it)+')</b></span></label><button type="button" class="mdgoit" data-a="mdex" data-k="'+esc(pk)+'" aria-expanded="'+pex+'" aria-label="'+(pex?'Collapse ':'Expand ')+esc(d.title)+'"><svg class="mdchev2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>';
+        if(pex) out+='<div class="mdtree">'+it.topics.map(function(t){ var tt=tp[t]; if(!tt) return ''; var tk='t|'+c.id+'|'+it.doc+'|'+t, ek='top|'+c.id+'|'+it.doc+'|'+t, tex=!!M.ex[ek], kn=tt.kids.length;
+          var r='<div class="mdit mdtop"><input class="mdcb" type="checkbox" id="mdc-'+esc(tk)+'" data-a="mdsel" data-k="'+esc(tk)+'"'+(M.sel[tk]?' checked':'')+' aria-label="Select '+esc(tt.title)+'"><a class="mdtl" href="#/doc/'+enc(it.doc)+'" data-a="mdgo" data-d="'+esc(it.doc)+'" data-t="'+t+'">'+esc(tt.title)+(kn?' ('+kn+')':'')+'</a>'+(kn?'<button type="button" class="mdgoit" data-a="mdex" data-k="'+esc(ek)+'" aria-expanded="'+tex+'" aria-label="'+(tex?'Collapse ':'Expand ')+esc(tt.title)+'"><svg class="mdchev2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>':'')+'</div>';
+          if(tex&&kn) r+='<div class="mdkids">'+tt.kids.map(function(k,j){ var kk='k|'+c.id+'|'+it.doc+'|'+t+'|'+j; return '<div class="mdit mdkid"><input class="mdcb" type="checkbox" data-a="mdsel" data-k="'+esc(kk)+'"'+(M.sel[kk]?' checked':'')+' aria-label="Select '+esc(k)+'"><a class="mdtl" href="#/doc/'+enc(it.doc)+'" data-a="mdgo" data-d="'+esc(it.doc)+'" data-t="'+t+'" data-c="'+j+'">'+esc(k)+'</a></div>'; }).join('')+'</div>';
+          return r; }).join('')+'</div>';
+        return out;
       }).join(''):'<p class="note" style="padding:6px 14px 12px">No documents yet.</p>')+'</div>'; }
     h+='</div>';
   });
@@ -1663,7 +1678,7 @@ function mdPanel(){
 }
 function mdMain(){
   var M=S.md, v=M.view, col=v&&M.cols.filter(function(c){return c.id===v.col;})[0], it=col&&col.items.filter(function(x){return x.doc===v.doc;})[0], d=it&&doc(it.doc);
-  var selN=Object.keys(M.sel).filter(function(k){return M.sel[k];}).length;
+  var selN=Object.keys(M.sel).filter(function(k){return M.sel[k]&&(k.indexOf('t|')===0||k.indexOf('k|')===0);}).length;
   var h='<main class="mdmain" id="mdmain" tabindex="-1"><nav class="crumb" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">/</span><b>My Docs</b></nav><div class="mdbar">Collections'+(selN?'<button type="button" class="btn fill mdpdf" data-a="mdpdf">Download PDF ('+selN+')</button>':'')+'</div>';
   if(d){ var tp=docTopics(d);
     h+='<h2 class="mdt">'+esc(d.title)+'</h2><p class="note" style="margin:0 0 14px">'+esc(col.name)+' · '+mdCount(it)+' topic'+(mdCount(it)===1?'':'s')+' saved</p><ul class="mdtopics">'+it.topics.map(function(t){ if(!tp[t]) return ''; return '<li><a href="#/doc/'+enc(d.id)+'" data-a="mdgo" data-d="'+esc(d.id)+'" data-t="'+t+'"><b>'+esc(tp[t].title)+'</b>'+(tp[t].kids.length?'<span class="note">'+tp[t].kids.length+' subtopic'+(tp[t].kids.length===1?'':'s')+'</span>':'')+'</a></li>'; }).join('')+'</ul>'
@@ -1992,9 +2007,10 @@ document.addEventListener('click',function(e){
     case 'mdnewx': S.md.creating=false; render(); break;
     case 'mdcreate': var nm=(($('#mdnn')||{}).value||'').trim(); if(!nm){ toast('Enter a name for the collection.'); var n2=$('#mdnn'); if(n2) n2.focus(); break; } S.md.cols.push({id:'c'+(S.md.n++),name:nm,open:true,items:[]}); S.md.creating=false; toast('Collection created'); render(); break;
     case 'mdopen': var oc=S.md.cols.filter(function(c){return c.id===t.getAttribute('data-id');})[0]; if(oc) oc.open=!oc.open; render(); break;
-    case 'mdsel': var sk=t.getAttribute('data-k'); S.md.sel[sk]=!S.md.sel[sk]; render(); var sb=document.querySelector('[data-a=mdsel][data-k="'+sk+'"]'); if(sb) sb.focus(); break;
+    case 'mdsel': var sk=t.getAttribute('data-k'), sp=sk.split('|'), onv=!S.md.sel[sk]; (function(){ var col=S.md.cols.filter(function(c){return c.id===sp[1];})[0], it=col&&col.items.filter(function(x){return x.doc===sp[2];})[0], dd=doc(sp[2]); if(!it||!dd) { S.md.sel[sk]=onv; return; } var tp=docTopics(dd); function setT(tt,v){ S.md.sel['t|'+sp[1]+'|'+sp[2]+'|'+tt]=v; (tp[tt]?tp[tt].kids:[]).forEach(function(_,j){ S.md.sel['k|'+sp[1]+'|'+sp[2]+'|'+tt+'|'+j]=v; }); } if(sp[0]==='pub') it.topics.forEach(function(tt){ setT(tt,onv); }); else if(sp[0]==='t') setT(+sp[3],onv); else S.md.sel[sk]=onv; })(); render(); var sb=document.querySelector('[data-a=mdsel][data-k="'+sk+'"]'); if(sb) sb.focus(); break;
+    case 'mdex': var ek2=t.getAttribute('data-k'); S.md.ex[ek2]=!S.md.ex[ek2]; render(); var eb=document.querySelector('[data-a=mdex][data-k="'+ek2+'"]'); if(eb) eb.focus(); break;
     case 'mdview': S.md.view={col:t.getAttribute('data-id'),doc:t.getAttribute('data-d')}; render(); var mm=$('#mdmain'); if(mm) mm.focus({preventScroll:true}); break;
-    case 'mdgo': e.preventDefault(); var gd=t.getAttribute('data-d'), gs=dvState(gd); gs.t=+t.getAttribute('data-t'); gs.c=-1; location.hash='#/doc/'+enc(gd); break;
+    case 'mdgo': e.preventDefault(); var gd=t.getAttribute('data-d'), gs=dvState(gd); gs.t=+t.getAttribute('data-t'); gs.c=+(t.getAttribute('data-c')||-1); location.hash='#/doc/'+enc(gd); break;
     case 'mdrm': var rc=S.md.cols.filter(function(c){return c.id===t.getAttribute('data-id');})[0]; if(rc){ rc.items=rc.items.filter(function(x){return x.doc!==t.getAttribute('data-d');}); } S.md.view=null; toast('Removed from collection'); render(); break;
     case 'mddef': S.md.cols.forEach(function(c){ c.def=c.id===t.getAttribute('data-id'); }); closeMenus(); toast('Default collection changed'); render(); break;
     case 'mddel': S.md.cols=S.md.cols.filter(function(c){return c.id!==t.getAttribute('data-id');}); S.md.view=null; closeMenus(); toast('Collection deleted'); render(); break;
