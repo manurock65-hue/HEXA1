@@ -1625,6 +1625,18 @@ a.chip:focus-visible{outline:3px solid #111B22;outline-offset:2px}
 
 .dhero.dheropdf{max-width:none;padding-top:20px}
 .dhero.dheropdf .dtt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(22px,2.4vw,34px)!important;margin-top:0!important}
+
+/* Ask AI: collapsible history + New chat in dock */
+.hhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 6px}
+.hhead .lbl{padding:0 4px!important}
+.hcol{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid #9DB6C3;border-radius:999px;background:#fff;color:#00526F;font:600 13px 'Noto Sans',sans-serif;cursor:pointer}
+.hcol:hover{background:#E6F2F7}.hcol:focus-visible{outline:3px solid #111B22;outline-offset:2px}
+.newchatbtn{display:inline-flex;align-items:center;gap:6px;border-radius:999px!important;font-size:13.5px!important;min-height:40px;white-space:nowrap;background:#DFF73F!important;border-color:#8FA400!important;color:#111B22!important;font-weight:700}
+.newchatbtn:hover{background:#D2EC2A!important}
+.dock .bar .sel{flex-wrap:wrap}
+@media (min-width:901px){.ask.signed.hcol{grid-template-columns:1fr}.ask.signed.hcol .hist{display:none}.ask.hcol .hist-toggle{display:inline-flex}}
+
+.newchatbtn{width:40px;min-width:40px;padding:0!important;justify-content:center;gap:0!important}
 </style>
 </head>
 <body>
@@ -1847,7 +1859,7 @@ var KB=[
 var RECENT=['pc-dmis release notes','qs-stat license','laser tracker setup'];
 var POP=['PC-DMIS release notes','Install and license','Automatic Feature Recognition','QUINDOS getting started'];
 var SG={idx:-1,n:0};
-var S={signed:false,lang:'English',tab:'software',menu:null,langOpen:false,acctOpen:false,banner:true,histOpen:false,
+var S={signed:false,lang:'English',tab:'software',menu:null,langOpen:false,acctOpen:false,banner:true,histOpen:false,histCol:false,
   chats:[],cur:null,busy:false,seq:0,timer:null};
 function newChat(){ var c={id:++S.seq,title:'New chat',msgs:[]}; S.chats.unshift(c); S.cur=c.id; return c; }
 function curChat(){ for(var i=0;i<S.chats.length;i++) if(S.chats[i].id===S.cur) return S.chats[i]; return newChat(); }
@@ -2936,7 +2948,7 @@ function threadHtml(c,last){
 var TRASH='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 function histHtml(){
   if(!S.signed) return '';
-  var h='<a class="btn fill" href="#/ask" data-a="newchat" style="margin-bottom:8px;min-height:48px">'+spark('#fff')+'New chat</a><span class="lbl">Chats</span>', n=0;
+  var h='<div class="hhead"><span class="lbl" id="hl">Chats</span><button type="button" class="hcol" data-a="histcol" aria-label="Collapse chat history"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M16 10l-2 2 2 2"/></svg>Collapse</button></div>', n=0;
   S.chats.forEach(function(c){
     if(!c.msgs.length) return; n++;
     if(S.delId===c.id){
@@ -2950,10 +2962,11 @@ function histHtml(){
 }
 function askView(){
   var dockSel=ddHtml('ascope','Filter by product',[['all','All products']].concat(SCOPES.map(function(n){return [n,n];})),'all','dockdd')+ddHtml('aver','Versions',[['latest','Latest versions'],['all','All versions']],'latest','dockdd');
-  var inner='<div class="ask'+(S.signed?' signed':'')+'">'
+  var inner='<div class="ask'+(S.signed?' signed':'')+((S.signed&&S.histCol)?' hcol':'')+'">'
    +(S.signed?'<aside class="hist'+(S.histOpen?' open':'')+'" id="hist" aria-label="Chat history"></aside>':'')
    +'<section class="chat"><div class="thread" id="thread" aria-live="polite"></div>'
    +'<div class="dock"><div class="box"><form data-form="ask"><label class="sr" for="askin">Ask a question</label><input id="askin" name="q" type="text" placeholder="Ask a question" autocomplete="off"><div class="bar"><div class="sel">'
+   +'<button type="button" class="btn ghost newchatbtn" data-a="newchat" aria-label="New chat" title="New chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>'
    +(S.signed?'<button type="button" class="btn ghost hist-toggle" data-a="toggleHist" style="border-radius:999px;font-size:13.5px">History</button>':'')+dockSel+'</div><button class="send" id="sendbtn" type="submit" aria-label="Send question">'+ic('M5 12h14M13 6l6 6-6 6','#fff',22)+'</button></div></form><p>AI can make mistakes. Check the sources before you rely on an answer.</p></div></div></section></div>';
   return '<div class="amodal" role="dialog" aria-modal="true" aria-label="Ask AI">'
    +'<div class="mhead"><a class="logo" href="'+esc(S.under||'#/')+'" ><svg width="26" height="28" viewBox="0 0 24 26" fill="none" stroke="#1B1B1B" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 1.5 22 7v12L12 24.5 2 19V7z"/><path d="M12 1.5v10M2 7l10 5.5L22 7M12 12.5v12"/></svg><span><b>HEXAGON</b> <small>Documentation Center</small></span></a>'
@@ -3286,7 +3299,8 @@ document.addEventListener('click',function(e){
       break;
     case 'newchat': var c0=curChat(); if(c0.msgs.length) newChat(); S.histOpen=false; if(parse().path.indexOf('/ask')===0){ e.preventDefault(); render(); } break;
     case 'openchat': S.cur=+t.getAttribute('data-id'); S.histOpen=false; if(parse().path.indexOf('/ask')===0){ e.preventDefault(); render(); } break;
-    case 'toggleHist': S.histOpen=!S.histOpen; var hh=$('#hist'); if(hh) hh.classList.toggle('open',S.histOpen); break;
+    case 'histcol': if(window.matchMedia('(max-width:900px)').matches){ S.histOpen=false; var h1=$('#hist'); if(h1) h1.classList.remove('open'); var ht=$('.hist-toggle'); if(ht) ht.focus(); } else { S.histCol=true; var ak=$('.ask'); if(ak) ak.classList.add('hcol'); var ht2=$('.hist-toggle'); if(ht2) ht2.focus(); } break;
+    case 'toggleHist': if(!window.matchMedia('(max-width:900px)').matches){ S.histCol=false; var ak2=$('.ask'); if(ak2) ak2.classList.remove('hcol'); var hc=$('.hcol[data-a=histcol]'); if(hc) hc.focus(); break; } S.histOpen=!S.histOpen; var hh=$('#hist'); if(hh) hh.classList.toggle('open',S.histOpen); break;
     case 'cite': var s=$('#sc'+t.getAttribute('data-n')); if(s){ s.classList.add('pulse'); s.scrollIntoView({block:'nearest',behavior:'smooth'}); setTimeout(function(){s.classList.remove('pulse');},1400);} break;
     case 'copy':
       var mm=curChat().msgs[+t.getAttribute('data-i')]; var txt=mm.paras.join('\n\n').replace(/\{\d\}/g,'');
