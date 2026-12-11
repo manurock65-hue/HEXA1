@@ -2479,7 +2479,6 @@ function searchView(q,prod,ver,rsrc,rdt){
   if(pscope&&!q.trim()){ var pr0=prodByName(prod), seen0={}; base.forEach(function(d){seen0[d.title.toLowerCase()]=1;}); if(pr0) pr0.v.forEach(function(v){ ['Release notes','Installation and licensing','Getting started','Troubleshooting','Online Help (HTML)'].forEach(function(k){ var x=doc('p:'+prod+':'+k+':'+v); if(!seen0[x.title.toLowerCase()]){ base.push(x); } }); }); }
   base=base.filter(function(d){return !isLocked(d);});
   if(!nadv&&(q.trim()||pscope)) ex=searchExtra(q,pscope?prod:'all');
-  if(q.trim()&&!base.length&&!ex.length){ base=popularDocs().filter(function(d){return !isLocked(d);}); fb=true; }
   if(nadv) base=base.filter(advOk);
   if(q.trim()&&!fb) sts=topicHits(q,base);
   base=base.concat(sts,ex);
