@@ -2586,7 +2586,7 @@ function searchView(q,prod,ver,rsrc,rdt){
   h+='<div class="slayout'+(has?'':' noside')+'">';
   if(has){
     h+='<button type="button" class="btn ghost fbtn" data-a="ftoggle" aria-expanded="'+S.fopen+'" style="min-height:44px">Filters'+(nsel?' ('+nsel+')':'')+'</button>'
-     +'<aside class="sfilters'+(S.fopen?' open':'')+'" aria-label="Filters"><div class="refh"><b>Refine results</b><button type="button" class="refr" data-a="fclear">Reset filters</button></div>'+facet('src','Source',sc,S.fsrc,SRCS)+(selDoc?facet('dt','Documentation type',dtc,S.fdt,['Full Publication','Single Topic']):'')+facet('prod','Products',pc,S.fprods,FACET_PRODUCTS,9)+(onlyDoc?facet('ver','Version',vc,S.fvers,VERS)+facet('fmt','Format',fc,S.ffmt,['HTML','PDF']):'')+(onlyDisc?dateFacet():'')+(nsel?'<button type="button" class="btn ghost" data-a="fclear" style="min-height:40px">Clear all filters</button>':'')+'</aside>';
+     +'<aside class="sfilters'+(S.fopen?' open':'')+'" aria-label="Filters"><div class="refh"><b>Filters</b></div>'+facet('src','Source',sc,S.fsrc,SRCS)+(selDoc?facet('dt','Documentation type',dtc,S.fdt,['Full Publication','Single Topic']):'')+facet('prod','Products',pc,S.fprods,FACET_PRODUCTS,9)+(onlyDoc?facet('ver','Version',vc,S.fvers,VERS)+facet('fmt','Format',fc,S.ffmt,['HTML','PDF']):'')+(onlyDisc?dateFacet():'')+(nsel?'<button type="button" class="btn ghost" data-a="fclear" style="min-height:40px">Clear all filters</button>':'')+'</aside>';
   }
   h+='<section class="sres" aria-live="polite">';
   if(has){
