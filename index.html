@@ -1753,6 +1753,25 @@ body:has(#cookiebar) #toast{bottom:140px}
 .card.rc.src-web:hover b{text-decoration-color:#14532D}
 .card.rc.src-web .rcu{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .wext{flex:none;color:#14532D}
+
+/* PDF view: in-publication search sits in the top row next to Generate summary */
+.dtl .dps{margin:0 0 0 auto;flex:1 1 260px;max-width:420px}
+.dtl .dps+.dgent{margin-left:0}
+.dtl .dps input{min-height:40px}
+.dtop+#dpsres{margin-top:12px}
+@media(max-width:900px){.dtl .dps{flex:1 1 100%;max-width:none;order:5;margin:6px 0 0}.dtl .dps+.dgent{order:4;margin-left:auto}}
+
+.dtl .dps{margin:0 0 0 auto}
+.dtl .dps input{padding-top:0;padding-bottom:0}
+@media(max-width:1250px){.dtl .dps{flex:1 1 100%;max-width:none;order:5;margin:8px 0 0}.dtl .dps+.dgent{order:4;margin-left:auto}}
+
+/* HTML docs: breadcrumb on its own line, then search + Generate summary on one line */
+.dgrid:not(.pdfonly) .dtl{flex-wrap:wrap;row-gap:10px}
+.dgrid:not(.pdfonly) .dtl .dcrumb{flex:1 1 100%;order:1}
+.dgrid:not(.pdfonly) .dtl .navtog{order:0}
+.dgrid:not(.pdfonly) .dtl .dps{order:2;flex:1 1 200px;max-width:none;margin:0}
+.dgrid:not(.pdfonly) .dtl .dps+.dgent,.dgrid:not(.pdfonly) .dtl .dgent{order:3;margin:0;flex:none}
+@media(max-width:560px){.dgrid:not(.pdfonly) .dtl .dps+.dgent{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -2781,8 +2800,11 @@ function dpsHtml(id){
    +(hits.length?'<ul class="dpsl">'+hits.map(function(h){return '<li><a href="#/doc/'+enc(id)+'" data-a="dtopic" data-t="'+h.i+'" data-c="-1"><b>'+esc(h.t.title)+'</b><span>'+esc(shortTxt(h.snip,150))+'</span></a></li>';}).join('')+'</ul>':'')
    +'<a class="dpsall" href="#/search?q='+enc(q)+'">Search all content for “'+esc(q)+'”</a></div>';
 }
-function dpsForm(id){
-  return '<form class="dps" role="search" aria-label="Search this publication" data-a="dpsform"><label class="sr" for="dps">Search this publication</label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dps" type="search" autocomplete="off" placeholder="Search in this publication" value="'+esc(S.dps[id]||'')+'"></form><div id="dpsres">'+dpsHtml(id)+'</div>';
+function dpsField(id){
+  return '<form class="dps" role="search" aria-label="Search this publication" data-a="dpsform"><label class="sr" for="dps">Search this publication</label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dps" type="search" autocomplete="off" placeholder="Search in this publication" value="'+esc(S.dps[id]||'')+'"></form>';
+}
+function dpsForm(id,inTop){
+  return (inTop?'':dpsField(id))+'<div id="dpsres">'+dpsHtml(id)+'</div>';
 }
 function docView(id){
   var d=doc(id); if(!d) return notFound();
@@ -2815,7 +2837,7 @@ function docView(id){
    +'<div class="dscard"><span class="dseye">'+esc(d.prod)+'</span><h2 class="dst">'+esc(d.title)+'</h2>'+(ver?((pr&&pr.v&&pr.v.length>1)?'<span class="menu-wrap dsvw"><button type="button" class="dsvb" data-a="vmenu" data-n="dvs" aria-haspopup="menu" aria-expanded="'+(S.menu==='dvs')+'" aria-label="Version '+esc(curV)+'. Choose another version">Version '+esc(curV)+' '+CHEV+'</button>'
      +(S.menu==='dvs'?'<div class="menu rvm" role="menu" aria-label="Versions of '+esc(d.prod)+'"><span class="lbl">Choose a version</span>'+pr.v.map(function(v,i){return '<button type="button" class="mi'+(v===curV?' on':'')+'" role="menuitem" data-a="dsetver" data-v="'+esc(v)+'">'+esc(v)+(i===0?' (latest)':'')+'</button>';}).join('')+'</div>':'')+'</span>':'<span class="dsv">Version '+esc(curV)+'</span>'):'')+'</div>'
    +'<div class="dch"><button type="button" class="dchb" data-a="dtreetog" aria-expanded="'+(!S.dtreeOff)+'" aria-controls="dtreebox"><b>Contents</b>'+CHEV+'</button>'+(S.dtreeOff?'':'<span class="dxc"><button type="button" data-a="dexp" aria-label="Expand all topics" title="Expand all">+</button><button type="button" data-a="dcol" aria-label="Collapse all topics" title="Collapse all">−</button></span>')+'</div><div id="dtreebox"'+(S.dtreeOff?' hidden':'')+'>'+tree+'</div></nav>'
-   +'<main class="dmain" id="dmain" tabindex="-1"><div class="dtop"><div class="dtl">'+(ispdf?'<a class="dback pdfback" href="'+esc(back)+'" data-a="dback" data-href="'+esc(back)+'">'+ARL+'Back</a>':'')+'<button type="button" class="dbtog navtog" data-a="dnavtoggle" aria-controls="dnav" aria-expanded="'+(!S.dnavOff)+'" aria-label="Expand contents"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 10l2 2-2 2"/></svg>Expand</button><nav class="crumb dcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">›</span><a href="#/library">Library</a><span aria-hidden="true">›</span><a href="#/library?prod='+enc(d.prod)+'">'+esc(d.prod)+'</a><span aria-hidden="true">›</span><a href="#/doc/'+enc(id)+'" data-a="dtopic" data-t="0" data-c="-1">'+esc(d.kind)+'</a></nav>'+'<button type="button" class="dgen dgent" data-a="rsum" data-id="'+esc(id)+'" aria-haspopup="dialog">'+spark('#fff',16)+'Generate summary</button>'+'</div>'
+   +'<main class="dmain" id="dmain" tabindex="-1"><div class="dtop"><div class="dtl">'+(ispdf?'<a class="dback pdfback" href="'+esc(back)+'" data-a="dback" data-href="'+esc(back)+'">'+ARL+'Back</a>':'')+'<button type="button" class="dbtog navtog" data-a="dnavtoggle" aria-controls="dnav" aria-expanded="'+(!S.dnavOff)+'" aria-label="Expand contents"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 10l2 2-2 2"/></svg>Expand</button><nav class="crumb dcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">›</span><a href="#/library">Library</a><span aria-hidden="true">›</span><a href="#/library?prod='+enc(d.prod)+'">'+esc(d.prod)+'</a><span aria-hidden="true">›</span><a href="#/doc/'+enc(id)+'" data-a="dtopic" data-t="0" data-c="-1">'+esc(d.kind)+'</a></nav>'+dpsField(id)+'<button type="button" class="dgen dgent" data-a="rsum" data-id="'+esc(id)+'" aria-haspopup="dialog">'+spark('#fff',16)+'Generate summary</button>'+'</div>'
    +'<div class="dtool">'+(ispdf?'':nvb('Previous topic',V.t>0,'dtopic',V.t-1,'<path d="m15 6-6 6 6 6"/>')+nvb('Next topic',V.t<tp.length-1,'dtopic',V.t+1,'<path d="m9 6 6 6-6 6"/>'))
    +'<span class="menu-wrap"><button type="button" class="tbtn ib" data-a="vmenu" data-n="mydocs" aria-haspopup="menu" aria-expanded="'+(S.menu==='mydocs')+'" aria-label="Add to My Docs" data-tip="Add to My Docs">'+(inMy?BMI.replace('FILL','currentColor'):ico('<path d="M6 3h9a1 1 0 0 1 1 1v3M6 3a1 1 0 0 0-1 1v17l6-4 6 4V10M17 3v6M14 6h6"/>'))+'</button>'+myMenu+'</span>'
    +'<button type="button" class="tbtn ib" data-a="dwatch" aria-pressed="'+on+'" aria-label="'+(on?'Stop watching this document':'Watch this document')+'" data-tip="'+(on?'Watching':'Watch')+'">'+(on?'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>':ico('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'))+'</button>'
@@ -2823,7 +2845,7 @@ function docView(id){
    +'<button type="button" class="tbtn ib" data-a="dprint" aria-label="Print this page" data-tip="Print">'+ico('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>')+'</button>'
    +'<span class="menu-wrap"><button type="button" class="tbtn ib" data-a="vmenu" data-n="share" aria-haspopup="menu" aria-expanded="'+(S.menu==='share')+'" aria-label="Share" data-tip="Share">'+ico('<circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="m8.2 10.8 6.6-3.6M8.2 13.2l6.6 3.6"/>')+'</button>'+shareMenu+'</span>'
    +'<a class="tbtn ib" href="#fb" data-a="dfb" aria-label="Give feedback" data-tip="Feedback">'+ico('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')+'</a></div></div>'
-   +vban+dpsForm(id)+'<header class="dhero'+(ispdf?' dheropdf':'')+'">'+(ispdf?'':'<span class="deye">'+esc(d.prod)+' · '+esc(d.kind)+'</span>')+'<h1 class="dtt"'+(ispdf?' title="'+esc(d.title)+'"':'')+'>'+esc(ispdf?d.title:cur.title)+'</h1>'
+   +vban+dpsForm(id,true)+'<header class="dhero'+(ispdf?' dheropdf':'')+'">'+(ispdf?'':'<span class="deye">'+esc(d.prod)+' · '+esc(d.kind)+'</span>')+'<h1 class="dtt"'+(ispdf?' title="'+esc(d.title)+'"':'')+'>'+esc(ispdf?d.title:cur.title)+'</h1>'
    +'<div class="dmeta"><span>'+ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')+(ispdf?(tp.length+1)+' pages':rt+' min read')+'</span><span>'+ico('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')+docViews(d)+' views</span><span>Updated '+docDate(d).txt.split(' ')[0]+'</span></div>'
    +docChips(d)
    +(ispdf?'':'<div class="dcta"><a class="dlink" href="'+esc(u)+'" target="_blank" rel="noopener">'+(ispdf?'Open PDF in new tab ':'Open original page ')+ico('<path d="M7 17 17 7M8 7h9v9"/>')+'</a></div>')+'</header>'
