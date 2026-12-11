@@ -1646,14 +1646,122 @@ body:has(#askpg) .askfab{display:none}
 @media (min-width:1200px){body:has(#askpg){padding-right:420px;transition:padding-right .25s ease}}
 @media (max-width:900px){.askpg{width:100vw!important}}
 @media (prefers-reduced-motion:reduce){.askpg{animation:none}body:has(#askpg){transition:none}}
+
+/* search sources: pills, type badges, per-source card looks, discussions */
+.srcb{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.02em;border:1px solid transparent;white-space:nowrap}
+.srcb.s-doc{background:#E1F0F6;color:#00455D;border-color:#9FC8D8}
+.srcb.s-art{background:#EEE8FA;color:#4A2C8F;border-color:#C5B4EC}
+.srcb.s-disc{background:#FFF1DC;color:#7A4300;border-color:#F0C98A}
+.srcb.s-web{background:#E3F5EA;color:#14532D;border-color:#9CD5B2}
+.dtb{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:6px;font-size:12px;font-weight:600;background:#fff;color:#2B3A42;border:1px solid #9DB0BA}
+.dtb.st{background:#F2F6F8}
+.rcpub{margin:2px 0 0;padding:0 18px 14px 18px;font-size:13.5px;color:#4A5B64}.rcpub a{color:#00526F;font-weight:600}
+.dfold{margin:2px 18px 10px;padding:10px 12px;border-left:3px solid #E5B26B;background:#FFF8EC;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.dfl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7A4300}
+.dfold a{color:#1B262D;text-decoration:none}.dfold a:hover{text-decoration:underline}
+.dby{font-size:12.5px;color:#5B6B74}
+.dload{margin:0 18px 14px;min-height:38px;padding:0 14px;border:1px solid #9DB6C3;border-radius:8px;background:#fff;color:#00526F;font:600 13.5px 'Noto Sans',sans-serif;cursor:pointer;align-self:flex-start}
+.dload:hover{background:#E6F2F7}.dload:focus-visible{outline:3px solid #111B22;outline-offset:2px}
+.dthread{list-style:none;margin:0 18px 16px;padding:0;display:flex;flex-direction:column;gap:8px;border-top:1px solid #E1E8EC;padding-top:10px}
+.dthread li{display:flex;flex-direction:column;gap:2px;font-size:14px;padding:8px 10px;background:#F6F9FB;border-radius:8px}
+.fchild{margin-left:14px;border-left:3px solid #DFF73F;padding-left:2px}
+.fdates{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;padding:6px 0 10px}
+.fdates label{font-size:13.5px;color:#2B3A42}.fdates input{min-height:38px;border:1px solid #6B8896;border-radius:6px;padding:0 8px;font:14px 'Noto Sans',sans-serif}
+.fdates input:focus-visible{outline:3px solid #111B22;outline-offset:1px}
+.noresult ul{margin:6px 0 10px;padding-left:20px;line-height:1.7}
+
+.lfh:has(.gclr) .lfb{padding-right:88px}
+
+/* platform: language menu, announcement, cookie bar, in-publication search, admin */
+.tnin{position:relative}
+.tnin:after{display:none}
+.tnlangw{position:absolute;right:0;top:0;height:100%;display:flex;align-items:center}
+.tnlang{background:transparent;border:0;color:#fff;cursor:pointer;min-height:44px;padding:0 12px;border-radius:8px;gap:6px;display:inline-flex;align-items:center;font:600 15px 'Noto Sans',sans-serif}
+.tnlang:hover{background:rgba(255,255,255,.14)}.tnlang:focus-visible{outline:3px solid #DFF73F;outline-offset:1px}
+.langm{right:0;left:auto;top:48px;width:280px;max-height:70vh;overflow:auto;z-index:60}
+.langl{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.langl .mi{min-height:40px}
+.langall{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-top:1px solid #E1E8EC;font-size:14px;font-weight:600;color:#1B262D;cursor:pointer}
+.langall input{margin-right:8px;width:18px;height:18px;vertical-align:-3px}
+.langall .note{font-weight:400;font-size:12.5px;color:#4A5B64;margin-left:26px}
+.sitean{border-bottom:1px solid transparent}
+.sitean.info{background:#E1F0F6;color:#06384B;border-color:#9FC8D8}.sitean.warn{background:#FFF1DC;color:#4F2B00;border-color:#F0C98A}
+.sanin{display:flex;align-items:center;gap:12px;min-height:46px;padding-top:8px;padding-bottom:8px}
+.sanin p{margin:0;flex:1;font-size:14.5px;line-height:1.45}.sanin svg{flex:none}
+.sanx{flex:none;width:44px;height:44px;border:0;background:transparent;color:inherit;border-radius:8px;cursor:pointer;display:grid;place-items:center}
+.sanx:hover{background:rgba(0,0,0,.08)}.sanx:focus-visible{outline:3px solid #111B22;outline-offset:1px}
+.cookieb{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;display:flex;justify-content:center;pointer-events:none}
+.cookin{pointer-events:auto;max-width:960px;width:100%;background:#0B2B38;color:#fff;border-radius:14px;padding:16px 20px;display:flex;gap:20px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cookin p{margin:4px 0 0;font-size:14px;line-height:1.5;color:#E6EEF2}
+.cookbtns{display:flex;gap:10px;flex:none}
+.cbtn{min-height:44px;padding:0 18px;border-radius:8px;font:700 14.5px 'Noto Sans',sans-serif;cursor:pointer;border:2px solid #fff}.cbtn.out{background:transparent;color:#fff}.cbtn.out:hover{background:rgba(255,255,255,.14)}.cbtn.solid{background:#DFF73F;color:#111B22;border-color:#DFF73F}.cbtn:focus-visible{outline:3px solid #DFF73F;outline-offset:2px}
+@media (max-width:700px){.cookieb{left:8px;right:8px;bottom:8px}.cookin{flex-direction:column;align-items:stretch;gap:12px;padding:14px}.cookin p{font-size:13px;line-height:1.4}.cookbtns{flex-wrap:wrap}.cbtn{flex:1 1 140px}}
+.dps{position:relative;display:flex;align-items:center;margin:4px 0 14px;max-width:560px}
+.dps svg{position:absolute;left:12px;color:#4A5B64}
+.dps input{width:100%;min-height:44px;padding:0 14px 0 38px;border:1px solid #6B8896;border-radius:10px;font:15px 'Noto Sans',sans-serif;background:#fff}
+.dps input:focus-visible{outline:3px solid #111B22;outline-offset:1px}
+.dpsbox{max-width:760px;margin:0 0 18px;padding:12px 14px;background:#fff;border:1px solid #C9D6DD;border-radius:12px}
+.dpsn{margin:0 0 6px;font-size:14px;color:#2B3A42}
+.dpsl{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column}
+.dpsl a{display:flex;flex-direction:column;gap:2px;padding:9px 8px;border-radius:8px;text-decoration:none;color:#1B262D}
+.dpsl a:hover{background:#EEF5F8}.dpsl a b{color:#00526F}.dpsl a span{font-size:13.5px;color:#4A5B64}
+.dpsall{display:inline-block;font-weight:600;color:#00526F;padding:6px 8px}
+.fbctx{margin:10px 0 0;font-size:13px;color:#4A5B64}
+.tbtn.busy{opacity:.6;cursor:progress}
+.admf{padding:20px;display:flex;flex-direction:column}.admf textarea,.admf select{border:1px solid #6B8896;border-radius:8px;padding:10px;font:15px 'Noto Sans',sans-serif;max-width:100%}
+@media print{#annbar,.sitean,#cookiebar,.tnlangw,.dps,#dpsres{display:none!important}}
+@media (max-width:480px){.tnlt{display:none}.langm{width:260px}}
+body:has(#cookiebar) .askfab{bottom:128px!important}
+body:has(#cookiebar) #toast{bottom:140px}
+@media (max-width:700px){body:has(#cookiebar) .askfab{bottom:270px!important}}
+
+/* ===== distinct result-card designs per source ===== */
+/* Documentation: teal spine + document tile */
+.card.rc.src-doc{border-left:5px solid #00526F}
+.card.rc.src-doc .rcic.html,.card.rc.src-doc .rcic.pdf{border-radius:8px}
+/* Single topic: lighter, dotted spine, section glyph */
+.card.rc.src-st{border-left:5px dotted #5BA0B8;background:#FAFCFD}
+.stg{flex:none;width:44px;height:44px;border-radius:50%;background:#E1F0F6;color:#00526F;font:700 22px Georgia,serif;display:grid;place-items:center}
+.stpath{font-size:12.5px;color:#4A5B64;line-height:1.35}.stpath i{font-style:normal;margin-left:2px}
+.src-st .rcbody b{font-size:17px}
+/* Articles: editorial, purple top rule, soft tint, bigger title */
+.card.rc.src-art{border:1px solid #D9CDF3;border-top:5px solid #6B46C1;background:#FCFAFF;border-radius:6px 6px 12px 12px}
+.card.rc.src-art .rcic{width:44px;height:44px;border-radius:50%;background:#EEE8FA;color:#4A2C8F;border:0;display:grid;place-items:center}
+.card.rc.src-art .rcbody b{font-size:20px;line-height:1.3;color:#2E1A63}
+.card.rc.src-art .rcu{color:#5A4A82;font-style:italic}
+.card.rc.src-art:hover{border-color:#6B46C1;box-shadow:0 2px 12px rgba(74,44,143,.16)}
+/* Discussions: conversation look with avatars and a reply bubble */
+.card.rc.src-disc{border:1px solid #F0D3A4;background:#FFFCF6;border-radius:18px 18px 18px 4px}
+.drc{margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 11px;border-radius:999px;background:#FFF1DC;color:#7A4300;font-weight:700;font-size:13.5px;border:1px solid #F0C98A}
+.dav{flex:none;width:44px;height:44px;border-radius:50%;background:#7A4300;color:#fff;font:700 15px 'Noto Sans',sans-serif;display:grid;place-items:center}
+.dav.sm{width:30px;height:30px;font-size:11.5px;background:#B45F06}
+.card.rc.src-disc .rcbody b{font-size:18px}
+.dfold{display:flex;flex-direction:row;gap:10px;align-items:flex-start;margin:4px 18px 12px 40px;padding:10px 14px;background:#FFF1DC;border:1px solid #F0C98A;border-left:1px solid #F0C98A;border-radius:4px 16px 16px 16px;font-size:14px}
+.dtx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dfl{font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:#7A4300}
+.dfold a{color:#1B262D;text-decoration:none}.dfold a:hover{text-decoration:underline}
+.dthread li{flex-direction:row;gap:10px;align-items:flex-start;background:#FFF8EC;border-radius:4px 14px 14px 14px}
+.dthread{margin-left:40px}
+.dload{margin-left:40px;border-color:#E0B574;color:#7A4300}.dload:hover{background:#FFF1DC}
+/* Website: flat search-result style with URL line and external arrow */
+.card.rc.src-web{border:1px dashed #8CCBA4;background:#fff;border-radius:12px}
+.card.rc.src-web .rca{align-items:center;padding:16px 18px;gap:14px}
+.card.rc.src-web .rca>.rcbody{flex:1}
+.wfv{flex:none;width:44px;height:44px;border-radius:12px;background:#E3F5EA;color:#14532D;display:grid;place-items:center}
+.wurl{font-size:13px;color:#14532D;line-height:1.3}.wurl i{font-style:normal;opacity:.7}
+.card.rc.src-web .rcbody b{font-size:18px;color:#0F4A2A;text-decoration:underline;text-decoration-color:#9CD5B2;text-underline-offset:3px}
+.card.rc.src-web:hover b{text-decoration-color:#14532D}
+.card.rc.src-web .rcu{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wext{flex:none;color:#14532D}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div id="app">
+  <div id="annbar"></div>
   <header class="top" id="hdr"></header>
   <main id="main" tabindex="-1"></main>
-  <footer class="foot"><div class="wrap row"><span>© 2026 Hexagon AB and/or its subsidiaries</span><span><a href="#/terms" data-a="toast" data-m="Terms and Conditions are not part of this prototype.">Terms and Conditions</a><a href="#/privacy" data-a="toast" data-m="Privacy Notice is not part of this prototype.">Privacy Notice</a></span></div></footer>
+  <footer class="foot"><div class="wrap row"><span>© 2026 Hexagon AB and/or its subsidiaries</span><span><a href="#/terms" data-a="toast" data-m="Terms and Conditions are not part of this prototype.">Terms and Conditions</a><a href="#/privacy" data-a="toast" data-m="Privacy Notice is not part of this prototype.">Privacy Notice</a><a href="#/admin">Manage announcements</a></span></div></footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1788,7 +1896,9 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Tab'){ var f=[].slice.call(m.querySelectorAll('button,input,a[href]')).filter(function(x){return !x.disabled&&x.offsetParent!==null;}); if(!f.length) return; var i=f.indexOf(document.activeElement); if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey&&(i===f.length-1)){ e.preventDefault(); f[0].focus(); } }
 },true);
 document.addEventListener('click',function(e){ var m=document.getElementById('lgmodal'); if(m&&e.target===m) closeLogin(); },true);
-var LANGS=['English','Deutsch','Español','Français','Italiano','Português (Brasil)','日本語','한국어','简体中文','繁體中文','Русский','Čeština','Polski'];
+var LANGS=['English','Čeština','Deutsch','Español','Suomi','Français','Magyar','Italiano','日本語','한국어','Nederlands','Polski','Português (Brasil)','Русский','Svenska','Türkçe','简体中文','繁體中文','Tiếng Việt'];
+var LANGCODE={en:'English',cs:'Čeština',de:'Deutsch',es:'Español',fi:'Suomi',fr:'Français',hu:'Magyar',it:'Italiano',ja:'日本語',ko:'한국어',nl:'Nederlands',pl:'Polski',pt:'Português (Brasil)',ru:'Русский',sv:'Svenska',tr:'Türkçe',vi:'Tiếng Việt'};
+function browserLang(){ try{ var n=(navigator.language||'en').toLowerCase(); if(n.indexOf('zh')===0) return /tw|hk|hant|mo/.test(n)?'繁體中文':'简体中文'; return LANGCODE[n.split('-')[0]]||'English'; }catch(x){ return 'English'; } }
 var START=[
   {t:'Getting started',d:'First steps for your product, from setup to your first task.',i:'M5 21V4m0 0h11l-2 4 2 4H5',q:'Getting started'},
   {t:'Install and license',d:'Installers, system requirements and licensing guides.',i:'M12 3v12m0 0-4-4m4 4 4-4M4 21h16',q:'Install license'},
@@ -1868,7 +1978,7 @@ var KB=[
 var RECENT=['pc-dmis release notes','qs-stat license','laser tracker setup'];
 var POP=['PC-DMIS release notes','Install and license','Automatic Feature Recognition','QUINDOS getting started'];
 var SG={idx:-1,n:0};
-var S={signed:false,lang:'English',tab:'software',menu:null,langOpen:false,acctOpen:false,banner:true,histOpen:false,histCol:false,
+var S={signed:false,lang:browserLang(),allLang:false,cookie:false,sAnn:{on:true,text:'Scheduled maintenance: the Documentation Center will be unavailable on December 20, 2026 from 22:00 to 23:00 UTC.',sev:'info'},sAnnClosed:false,dps:{},tab:'software',menu:null,langOpen:false,acctOpen:false,banner:true,histOpen:false,histCol:false,
   chats:[],cur:null,busy:false,seq:0,timer:null};
 function newChat(){ var c={id:++S.seq,title:'New chat',msgs:[]}; S.chats.unshift(c); S.cur=c.id; return c; }
 function curChat(){ for(var i=0;i<S.chats.length;i++) if(S.chats[i].id===S.cur) return S.chats[i]; return newChat(); }
@@ -1927,12 +2037,19 @@ function header(){
    +'<div style="flex:1 1 auto"></div>'
    +auth+'</div>'+subnav();
 }
+
+function langWidget(){
+  var items=LANGS.map(function(l){return '<button type="button" class="mi'+(l===S.lang?' on':'')+'" role="menuitemradio" aria-checked="'+(l===S.lang)+'" lang="'+esc(({'Čeština':'cs','Deutsch':'de','Español':'es','Suomi':'fi','Français':'fr','Magyar':'hu','Italiano':'it','日本語':'ja','한국어':'ko','Nederlands':'nl','Polski':'pl','Português (Brasil)':'pt-BR','Русский':'ru','Svenska':'sv','Türkçe':'tr','简体中文':'zh-Hans','繁體中文':'zh-Hant','Tiếng Việt':'vi'})[l]||'en')+'" data-a="lang" data-l="'+esc(l)+'">'+esc(l)+'</button>';}).join('');
+  var ne=S.lang!=='English';
+  return '<span class="menu-wrap tnlangw"><button type="button" class="tnlang" data-a="langbtn" aria-haspopup="menu" aria-expanded="'+S.langOpen+'" aria-label="Language: '+esc(S.lang)+'. Change language"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span class="tnlt">'+esc(S.lang)+'</span>'+CHEV+'</button>'
+   +(S.langOpen?'<div class="menu langm" role="menu" aria-label="Language"><span class="lbl">Interface language</span><div class="langl">'+items+'</div>'+(ne?'<label class="langall"><input type="checkbox" data-a="allcontent"'+(S.allLang?' checked':'')+'> Show content in all languages<span class="note">Only the interface is translated. Turn this on to also see documents that are not available in '+esc(S.lang)+'.</span></label>':'')+'</div>':'')+'</span>';
+}
 function subnav(){
   var seg=parse().path.split('/').filter(Boolean)[0]||'';
   var act={doc:'library',library:'library',product:'library',mydocs:'mydocs',watchlist:'watchlist',prefs:'prefs'}[seg]||(seg===''?'home':'');
   var L=[['home','Home','#/'],['library','Library','#/library'],['watchlist','Watchlist','#/watchlist'],['mydocs','My Docs','#/mydocs']];
   return '<div class="tnav"><div class="wrap tnin">'+(seg===''?'':'<a class="tnb" href="#/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to Dashboard</a>')
-   +'<nav class="tnl" aria-label="Documentation sections">'+L.map(function(x){return '<a href="'+x[2]+'"'+(x[0]===act?' aria-current="page"':'')+'>'+x[1]+'</a>';}).join('')+'<span class="tnlang"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'+esc(S.lang)+'</span></nav></div></div>';
+   +'<nav class="tnl" aria-label="Documentation sections">'+L.map(function(x){return '<a href="'+x[2]+'"'+(x[0]===act?' aria-current="page"':'')+'>'+x[1]+'</a>';}).join('')+'</nav>'+langWidget()+'</div></div>';
 }
 
 /* ---------- home ---------- */
@@ -1980,8 +2097,8 @@ function searchBox(val,ask,scope,kind){
 var _pc=null;
 function pcount(n){ if(!_pc){ _pc={}; DOCS.forEach(function(d){ _pc[d.prod]=(_pc[d.prod]||0)+1; }); } return _pc[n]||0; }
 function tileHtml(p){
-  var open=S.menu===p.name, latest=p.v[0], href='#/library?prod='+enc(p.name), hw=p.fam==='hardware', subs=p.subs||[];
-  var items=p.v.map(function(v,i){return '<a role="menuitem" href="#/library?prod='+enc(p.name)+'&ver='+enc(v)+'">'+esc(v)+(i===0?'<span style="font-size:12px;color:var(--brand)">Latest</span>':'')+'</a>';}).join('');
+  var open=S.menu===p.name, latest=p.v[0], href=prodSearchHref(p.name), hw=p.fam==='hardware', subs=p.subs||[];
+  var items=p.v.map(function(v,i){return '<a role="menuitem" href="'+prodSearchHref(p.name,v)+'">'+esc(v)+(i===0?'<span style="font-size:12px;color:var(--brand)">Latest</span>':'')+'</a>';}).join('');
   var meta=p.soon?'<span class="fam">Devices</span><span class="tag">Coming soon</span>':'<span class="fam">'+(hw?'Devices':'Software')+'</span>'+(hw?'<span>'+subs.length+' categor'+(subs.length===1?'y':'ies')+' · '+pcount(p.name)+' docs</span>':'<span class="tag">'+esc(latest)+' · Latest</span><span>'+pcount(p.name)+' docs</span>');
   var chips=(hw&&subs.length)?'<div class="subs">'+subs.slice(0,3).map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+(subs.length>3?'<span>+'+(subs.length-3)+' more</span>':'')+'</div>':'';
   var acts=p.soon?'<div class="acts"><button type="button" class="btn" aria-disabled="true">Coming soon</button></div>':'<div class="acts"><a class="btn fill" href="'+href+(hw?'':'&v='+enc(latest))+'"><span class="ol">'+(hw?'Open documentation':'Open '+esc(latest))+'</span></a>'
@@ -2020,7 +2137,7 @@ function prodList(){
 var DESC={'3D Form Inspect JobMaster':'Inspect complex form and surface geometry and manage inspection jobs from one workspace.','BendingStudio XT':'Program, measure and correct tube and wire bending in a single connected workflow.','HxGN Robotic Automation':'Automate measurement routines with robots, cells and programmable workflows.','I++ Simulator':'Test I++ DME programs offline before they run on a real machine.','Inspect':'Plan, run and report inspections with a flexible, easy-to-learn interface.','Inspire':'Generate and optimise inspection plans straight from your CAD models.','Metrology Asset Manager':'Track, calibrate and manage your metrology devices and software licences.','myVGL':'View and share volume graphics and CT results with a lightweight viewer.','NC Measure':'Measure parts on the machine tool and feed the results back to the CNC.','NC Server':'Manage and distribute NC measurement programs across your machines.','PC-DMIS':'Create measurement routines, run them on any CMM and report with confidence.','PC-DMIS FUSION':'Bring measurement, programming and analysis together in one PC-DMIS experience.','Q-DAS qs-STAT':'Analyse process and product data with proven statistical quality methods.','Q-DAS solara.MP':'Collect measurement data and manage quality results across production.','QUINDOS':'Measure gears, freeform and complex parts with high-accuracy metrology software.','REcreate':'Turn scan data into editable CAD models with reverse engineering tools.','RoboDyn':'Calibrate robot dynamics for precise and repeatable positioning.','Spatial Analyzer':'Analyse and align large-volume measurements from trackers, arms and scanners.','Technology Server':'Run the server components that power Hexagon measurement technology.','Universal Updater':'Keep Hexagon software up to date from a single update tool.','VGCORE':'Power CT reconstruction and processing with the core volume graphics engine.','VGinLINE':'Automate inline CT inspection and defect analysis in production.','VGMETROLOGY':'Measure and analyse CT data with industrial metrology tools.','VGSTUDIO':'Visualise, segment and analyse CT scan data in 3D.','VGSTUDIO MAX':'Advanced CT analysis, from porosity and wall thickness to nominal/actual comparison.','VGTRAINER':'Learn volume graphics software with guided tutorials and training data.',
  'CMMs':'Documentation for coordinate measuring machines is on its way.','Laser Trackers Systems':'Trackers, probes, scanners and automation for large-volume measurement.','Portable Measuring Arms':'Absolute Arms with probes, laser scanners and accessories for shop-floor measuring.','TubeInspect':'Measure bent tubes and compare them to nominal with BendingStudio.','Structured Light Scanners':'Documentation for structured light scanners is on its way.','Photogrammetry':'Documentation for photogrammetry systems is on its way.','Machine Tool Measurement':'Probes, tool setters, interfaces and cycles for in-machine measurement.','Machine Calibration':'Documentation for machine calibration is on its way.','CALIPRI':'Documentation for CALIPRI is on its way.','3D Laser Scanners':'HP-L-10.10 laser scanner systems with their setup and operation guides.'};
 function prowHtml(p){
-  var nm=esc(p.name.replace(' (Coming Soon)','')), href='#/library?prod='+enc(p.name), logo=plogo(p.name,36);
+  var nm=esc(p.name.replace(' (Coming Soon)','')), href=prodSearchHref(p.name), logo=plogo(p.name,36);
   if(p.soon) return '<div class="fc soon"><div class="fc-back" aria-hidden="true"></div><div class="fc-front"><span class="fc-logo">'+logo+'</span><span class="fc-name"><b>'+nm+'</b></span><span class="fc-meta"><span class="soontag">Coming soon</span></span></div></div>';
   var n=pcount(p.name), pd=listDocs().filter(function(d){return d.prod===p.name;}).sort(function(x,y){return docDate(y).t-docDate(x).t;}).slice(0,3), sheets=pd.map(function(d,i){
     var lk=isLocked(d), v=docVer(d), inner='<span class="fcs-t">'+esc((function(t){ if(t.indexOf(p.name+' ')===0) t=t.slice(p.name.length+1); return t.replace(/^[\d.]+\s*[–-]\s*/,'').replace(/^How to:\s*/,''); })(d.title))+'</span>'+(v?'<em>'+(/^\d/.test(v)?'v':'')+esc(v)+'</em>':'');
@@ -2065,7 +2182,7 @@ function prodGroups(mode){
   var pop=mode==='popular', by={}, order=[];
   listDocs().slice().sort(function(a,b){return pop?docViews(b)-docViews(a):docDate(b).t-docDate(a).t;}).forEach(function(d){ if(!by[d.prod]){ by[d.prod]=[]; order.push(d.prod); } by[d.prod].push(d); });
   return order.slice(0,6).map(function(p,gi){ var ds=by[p], t0=new Date(docDate(ds[0]).t), badge=pop?'#'+(gi+1)+' · '+docViews(ds[0])+' views':LIBM[t0.getMonth()]+' '+t0.getDate();
-    return '<section class="rgrp" aria-label="'+esc(p)+'"><div class="rgh"><span class="rgl">'+plogo(p,28)+'</span><a class="rgn" href="#/library?prod='+enc(p)+'">'+esc(p)+'</a><span class="rgd">'+badge+'</span></div><ul class="rgl2">'
+    return '<section class="rgrp" aria-label="'+esc(p)+'"><div class="rgh"><span class="rgl">'+plogo(p,28)+'</span><a class="rgn" href="'+prodSearchHref(p)+'">'+esc(p)+'</a><span class="rgd">'+badge+'</span></div><ul class="rgl2">'
     +ds.slice(0,2).map(function(d){ var lk=isLocked(d), t=new Date(docDate(d).t);
       return '<li class="'+(lk?'locked':'')+'"><span class="rgt">'+(lk?'<span class="rgk" aria-hidden="true">'+LOCKI+'</span>':'')+dlink(d,lk)+'</span><span class="rgm">'+(pop?docViews(d)+' views':LIBM[t.getMonth()]+' '+t.getDate())+' · '+docFmt(d)+(lk?' · <button type="button" class="lkbtn2" data-a="lockdoc">Sign in</button>':'')+'</span></li>'; }).join('')+'</ul></section>'; }).join('');
 }
@@ -2099,7 +2216,7 @@ function home(){
 }
 
 /* ---------- search ---------- */
-S.sk=null;S.ascope=[];S.fpq='';S.fprods=[];S.ftypes=[];S.ffmt=[];S.fopen=false;
+S.sk=null;S.fsrc=[];S.fdt=[];S.fdate={from:'',to:''};S.discOpen={};S.ascope=[];S.fpq='';S.fprods=[];S.ftypes=[];S.ffmt=[];S.fopen=false;
 
 S.fcol={}; S.adv={exact:'',all:'',any:'',none:'',title:false}; S.advOpen=false; S.rs={};
 var ADVL={exact:'Exact phrase',all:'All of these words',any:'Any of these words',none:'None of these words'};
@@ -2127,7 +2244,7 @@ function hashS(x){ var h=0; for(var i=0;i<x.length;i++) h=(h*31+x.charCodeAt(i))
 function docDate(d){ var h=hashS(d.id), mo=10+(h%2), day=1+(h>>2)%27, hr=9+(h>>5)%9, mi=(h>>3)%60, ap=hr>=12?'PM':'AM', h12=hr>12?hr-12:hr;
   return {t:new Date(2026,mo-1,day,hr,mi).getTime(), txt:mo+'/'+(day<10?'0'+day:day)+'/2026 '+h12+':'+(mi<10?'0'+mi:mi)+' '+ap}; }
 function docViews(d){ return 18+hashS(d.id+'v')%460; }
-function docFmt(d){ return hashS(d.id)%5===0?'PDF':'HTML'; }
+function docFmt(d){ if(d.src==='Discussions'||d.src==='Website') return ''; return hashS((d.parent||d).id)%5===0?'PDF':'HTML'; }
 function docVer(d){ var m=(d.meta||'').match(/(?:^|\s)v(Latest edition|[0-9][^\s·]*)/); return m?m[1]:''; }
 function fileIc(pdf){ return pdf?'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 16.5h1.6a1.2 1.2 0 0 0 0-2.4H8.5v3.6M13 17.7v-3.6h.9a1.8 1.8 0 0 1 0 3.6zM17.5 14.1h-1.6v3.6M16 15.9h1.3"/></svg>':'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h10M7 16.5h6"/></svg>'; }
 function resCard(d){
@@ -2136,9 +2253,12 @@ function resCard(d){
     +(open?'<div class="menu rvm" role="menu" aria-label="Versions of '+esc(d.prod)+'"><span class="lbl">Choose a version</span>'+pr.v.map(function(v){return '<a role="menuitem" href="#/search?q=&scope='+enc(d.prod)+'&v='+enc(v)+'"'+(v===ver?' class="on"':'')+'>'+esc(v)+'</a>';}).join('')+'</div>':'')+'</span>':'';
   var ff=docFmt(d), ispdf=ff==='PDF';
   var FIC=ispdf?'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 16.5h1.6a1.2 1.2 0 0 0 0-2.4H8.5v3.6M13 17.7v-3.6h.9a1.8 1.8 0 0 1 0 3.6zM17.5 14.1h-1.6v3.6M16 15.9h1.3"/></svg>':'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h10M7 16.5h6"/></svg>';
-  return '<div class="card res rc"><div class="rctop"><span class="tag">'+esc(d.prod)+'</span><span class="fmtb '+(ispdf?'pdf':'html')+'">'+ff+'</span><span class="rck">'+esc(d.kind)+'</span><span class="rcr"><button type="button" class="csb" data-a="rsum" data-id="'+esc(d.id)+'" aria-haspopup="dialog" aria-label="Summarize: '+esc(d.title)+'"><span class="csi" aria-hidden="true">'+spark('currentColor',14)+'</span><span class="cst">Summarize</span></button>'+vm
+  var isArt=docSrc(d)==='Articles';
+  if(isArt) FIC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>';
+  var rmin=Math.max(2,Math.round(plain(docSections(d).map(function(x){return x[1];}).join(' ')).split(' ').length/200));
+  return '<div class="card res rc '+(isArt?'src-art':'src-doc')+'"><div class="rctop">'+srcPill(d)+'<span class="tag">'+esc(d.prod)+'</span>'+(isArt?'':'<span class="dtb fp">Full Publication</span>')+(isArt?'':'<span class="fmtb '+(ispdf?'pdf':'html')+'">'+ff+'</span>')+'<span class="rck">'+esc(d.kind)+'</span><span class="rcr"><button type="button" class="csb" data-a="rsum" data-id="'+esc(d.id)+'" aria-haspopup="dialog" aria-label="Summarize: '+esc(d.title)+'"><span class="csi" aria-hidden="true">'+spark('currentColor',14)+'</span><span class="cst">Summarize</span></button>'+vm
    +'<button type="button" class="bmi" data-a="bm" data-id="'+esc(d.id)+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove bookmark: ':'Bookmark: ')+esc(d.title)+'" title="'+(on?'Remove bookmark':'Bookmark')+'">'+BMI.replace('FILL',on?'currentColor':'none')+'</button></span></div>'
-   +'<a class="rca" href="#/doc/'+d.id+'"><span class="rcic '+(ispdf?'pdf':'html')+'" aria-hidden="true">'+FIC+'</span><span class="rcbody"><b>'+esc(d.title)+'</b><p>'+esc(d.sum)+'</p><span class="rcu">Last updated '+dt.txt+'</span></span></a>'
+   +'<a class="rca" href="#/doc/'+d.id+'"><span class="rcic '+(isArt?'art':ispdf?'pdf':'html')+'" aria-hidden="true">'+FIC+'</span><span class="rcbody"><b>'+esc(d.title)+'</b><p>'+esc(d.sum)+'</p><span class="rcu">'+(isArt?rmin+' min read · ':'')+'Last updated '+dt.txt+'</span></span></a>'
    +'</div>';
 }
 
@@ -2275,49 +2395,142 @@ var STAB_L={'Article':'Articles','Installation and licensing':'Install and licen
 var VERS=['2026.1','2025.2','2025.1','2024.2','Latest edition'];
 var SORTS={rel:'Relevance',new:'Newest first',az:'Title A–Z'};
 var CHEVS=CHEV;
-function searchView(q,prod,ver){
-  prod=prod||'all'; ver=ver||'';
-  if(S.lv!=='search'||S.sscope!==prod||S.svv!==ver){ S.fprods=prod==='all'?[]:[prod]; S.ftypes=[]; S.fvers=ver?[ver]:[]; S.ffmt=[]; }
-  S.sscope=prod; S.svv=ver; S.lv='search'; S.lastSearch=location.hash;
+
+/* ---------- search sources: Documentation / Articles / Discussions / Website ---------- */
+var SRCS=['Documentation','Articles','Discussions','Website'];
+function docSrc(d){ return d.src||(d.kind==='Article'?'Articles':'Documentation'); }
+function dtOf(d){ return d.parent?'Single Topic':'Full Publication'; }
+function itemT(d){ return d.t||docDate(d).t; }
+function fmtD(t){ var x=new Date(t); return ('0'+(x.getMonth()+1)).slice(-2)+'/'+('0'+x.getDate()).slice(-2)+'/'+x.getFullYear(); }
+var DQ=[['Installation fails with error 1603 on {p}','I run the installer on a clean machine and it stops at the final step with error 1603. The log shows a failed service registration.','Run the installer as administrator and check that no older service is still running. The log file named in the error shows which step failed.'],
+ ['How do I move my {p} license to a new computer?','We replaced a workstation and need to move the license without contacting support.','Release the license on the old computer first, then activate it again on the new one from the license manager.'],
+ ['Report export to PDF is missing page numbers in {p}','Exported reports look fine on screen but the page numbers are gone in the PDF.','This was fixed in the latest release. Update and export the report again.'],
+ ['{p} crashes on startup after the latest update','The application closes right after the splash screen since we installed the update.','Update the graphics driver and restart. If it still closes, open the log file and note the error code.'],
+ ['Best practice for a calibration workflow in {p}?','We want a repeatable calibration routine for several machines. What does your team use?','Create one template with the required steps and reuse it. Store the results so you can compare them over time.'],
+ ['Can I automate batch export in {p}?','We export the same set of reports every week and would like to automate it.','Use the export options with a saved preset. You can run the preset on a schedule from the command prompt.'],
+ ['Error reading a project file created in a newer version of {p}','A colleague on a newer release sent me a project file that will not open.','Project files are not backward compatible. Ask your colleague to export in a compatible format or upgrade your version.'],
+ ['Graphics driver warning when opening large models in {p}','A warning about an outdated graphics driver appears every time I open a big model.','Install the driver recommended for your graphics card, then restart the application.'],
+ ['How to share results from {p} with another team?','I need to send measurement results to a team that does not have the software.','Export the results as a report and share the PDF, or use the share link option on the results page.'],
+ ['Network license not released after abnormal exit in {p}','After a crash the license stays checked out until the timeout.','Licenses are released after the timeout. An administrator can also release it manually from the license server.']];
+var DAUTH=['Maria K.','Jun T.','Andreas B.','Priya S.','Luca R.','Sofia M.'];
+var DISCS=[], WEBS=[];
+(function(){
+  var names=PRODUCTS.map(function(x){return x.name;}).filter(function(n){return n.indexOf('Coming Soon')<0;}), base=new Date(2026,10,1).getTime(), POOL=['Thanks, that worked for me.','Same issue here, following this thread.','Did you check the log file?','Updating to the latest version solved it.','Restarting the application helped in my case.','You can also check the settings page for this option.','This is covered in the documentation under troubleshooting.','Confirmed on our setup as well.'];
+  for(var i=0;i<48;i++){
+    var tpl=DQ[i%DQ.length], pn=names[(i*7)%names.length], n=i===3?29:((i*5)%12)+1, t=base+((i*5)%40)*86400000, th=[];
+    for(var r=0;r<n;r++) th.push({by:DAUTH[(i+r+1)%DAUTH.length],t:t+(r+1)*3600000*5,text:r===0?tpl[2]:POOL[(i+r)%POOL.length]});
+    DISCS.push({id:'d:'+i,src:'Discussions',kind:'Discussion',prod:pn,title:tpl[0].replace('{p}',pn),sum:tpl[1],t:t,by:DAUTH[i%DAUTH.length],replies:n,top:th[0],thread:th,meta:''});
+  }
+  var WT=[['{p} | Product overview','Learn what {p} does, who uses it and how it fits into your workflow.'],['{p} | Request a demo','See {p} in action. Talk to a specialist about your use case.'],['{p} | Resources and downloads','Brochures, case studies, webinars and installer downloads for {p}, plus license and update information.']];
+  for(var j=0;j<24;j++){ var pw=names[(j*5+2)%names.length], wt=WT[j%WT.length]; WEBS.push({id:'w:'+j,src:'Website',kind:'Web page',prod:pw,title:wt[0].replace('{p}',pw),sum:wt[1].replace('{p}',pw),t:base+(j*3)*86400000,meta:''}); }
+})();
+function searchExtra(q,prod){
+  var tk=q.toLowerCase().split(/\s+/).filter(Boolean);
+  return DISCS.concat(WEBS).filter(function(d){
+    if(prod&&prod!=='all'&&d.prod!==prod) return false; if(!tk.length) return !!prod&&prod!=='all';
+    var hay=(d.title+' '+d.sum+' '+d.prod+' '+(d.top?d.top.text:'')).toLowerCase(); return tk.every(function(x){return hay.indexOf(x)>-1;});
+  });
+}
+function topicHits(q,docs){
+  var tk=q.toLowerCase().split(/\s+/).filter(Boolean), out=[]; if(!tk.length) return out;
+  docs.forEach(function(d){
+    if(out.length>=30||d.kind==='Article'||d.parent||d.src) return; var n=0;
+    docSections(d).forEach(function(sx,i){
+      if(n>=2) return; var txt=plain(sx[1]), hay=(sx[0]+' '+txt).toLowerCase();
+      if(tk.every(function(x){return hay.indexOf(x)>-1;})){ n++; out.push({id:d.id+'#'+i,parent:d,ti:i,title:sx[0],prod:d.prod,kind:d.kind,meta:d.meta,sum:firstSent(txt),src:'Documentation'}); }
+    });
+  });
+  return out;
+}
+function mixRes(a){
+  var g=[[],[],[],[]]; a.forEach(function(d){ g[d.src==='Discussions'?2:d.src==='Website'?3:d.parent?1:0].push(d); });
+  var out=[]; while(g[0].length||g[1].length||g[2].length||g[3].length){ for(var i=0;i<3&&g[0].length;i++) out.push(g[0].shift()); if(g[1].length) out.push(g[1].shift()); if(g[2].length) out.push(g[2].shift()); if(g[3].length&&out.length%2===0) out.push(g[3].shift()); else if(g[3].length&&!g[0].length&&!g[1].length&&!g[2].length) out.push(g[3].shift()); }
+  return out;
+}
+function srcPill(d){ var s=docSrc(d); return '<span class="srcb s-'+(s==='Documentation'?'doc':s==='Articles'?'art':s==='Discussions'?'disc':'web')+'">'+s+'</span>'; }
+function stCard(d){
+  var p=d.parent, ver=docVer(p), ff=docFmt(p);
+  return '<div class="card res rc src-doc src-st"><div class="rctop">'+srcPill(d)+'<span class="tag">'+esc(d.prod)+'</span><span class="dtb st">Single Topic</span><span class="fmtb '+(ff==='PDF'?'pdf':'html')+'">'+ff+'</span>'+(ver?'<span class="rck">Version '+esc(ver)+'</span>':'')+'</div>'
+   +'<a class="rca" href="#/doc/'+esc(p.id)+'" data-a="openst" data-id="'+esc(p.id)+'" data-t="'+d.ti+'"><span class="stg" aria-hidden="true">§</span><span class="rcbody"><span class="stpath">'+esc(p.title)+' <i aria-hidden="true">›</i></span><b>'+esc(d.title)+'</b><p>'+esc(d.sum)+'</p><span class="rcu">Last updated '+docDate(p).txt+'</span></span></a>'
+   +'<p class="rcpub">In publication: <a href="#/doc/'+esc(p.id)+'">'+esc(p.title)+'</a></p></div>';
+}
+function ini(n){ return n.split(/\s+/).map(function(x){return x.charAt(0);}).join('').slice(0,2).toUpperCase(); }
+function discCard(d){
+  var open=!!S.discOpen[d.id], n=d.replies, CB='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
+  var thread=open?'<ol class="dthread" aria-label="All replies">'+d.thread.map(function(r){return '<li><span class="dav sm" aria-hidden="true">'+ini(r.by)+'</span><span class="dtx"><span class="dby">'+esc(r.by)+' · '+fmtD(r.t)+'</span><span>'+esc(r.text)+'</span></span></li>';}).join('')+'</ol>':'';
+  return '<div class="card res rc src-disc"><div class="rctop">'+srcPill(d)+'<span class="tag">'+esc(d.prod)+'</span><span class="drc" aria-label="'+n+' repl'+(n===1?'y':'ies')+'">'+CB+n+'</span></div>'
+   +'<a class="rca" href="#" data-a="opendisc" data-id="'+esc(d.id)+'"><span class="dav" aria-hidden="true">'+ini(d.by)+'</span><span class="rcbody"><b>'+esc(d.title)+'</b><p>'+esc(d.sum)+'</p><span class="rcu">Asked by '+esc(d.by)+' · Posted '+fmtD(d.t)+' · '+n+' repl'+(n===1?'y':'ies')+'</span></span></a>'
+   +(n?'<div class="dfold"><span class="dav sm" aria-hidden="true">'+ini(d.top.by)+'</span><span class="dtx"><span class="dfl">Response · '+esc(d.top.by)+' · '+fmtD(d.top.t)+'</span><a href="#" data-a="opendisc" data-id="'+esc(d.id)+'">'+esc(d.top.text)+'</a></span></div>':'')
+   +(n>1?'<button type="button" class="dload" data-a="disload" data-id="'+esc(d.id)+'" aria-expanded="'+open+'">'+(open?'Collapse results':'Load all results')+'</button>':'')+thread+'</div>';
+}
+function webCard(d){
+  var slug=d.title.split('|')[1]?d.title.split('|')[1].trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''):'page', ps=d.prod.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return '<div class="card res rc src-web"><a class="rca" href="https://hexagon.com" target="_blank" rel="noopener"><span class="wfv" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="rcbody"><span class="wurl">hexagon.com <i aria-hidden="true">›</i> '+esc(ps)+' <i aria-hidden="true">›</i> '+esc(slug)+'</span><b>'+esc(d.title)+'<span class="sr"> (opens in a new tab)</span></b><p>'+esc(d.sum)+'</p><span class="rcu">'+srcPill(d)+' <span class="tag">'+esc(d.prod)+'</span></span></span><svg class="wext" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>';
+}
+function anyCard(d){ return d.src==='Discussions'?discCard(d):d.src==='Website'?webCard(d):d.parent?stCard(d):resCard(d); }
+function prodSearchHref(name,ver){ return '#/search?q=&scope='+enc(name)+(ver?'&v='+enc(ver):'')+'&src=Documentation&dt='+enc('Full Publication'); }
+function FARR(g){ return g==='prod'?S.fprods:(g==='ver'?S.fvers:(g==='fmt'?S.ffmt:(g==='src'?S.fsrc:(g==='dt'?S.fdt:(g==='date'?[]:S.ftypes))))); }
+function searchView(q,prod,ver,rsrc,rdt){
+  prod=prod||'all'; ver=ver||''; var rsig=[prod,ver,rsrc||'',rdt||''].join('|');
+  if(S.lv!=='search'||S.sscope!==prod||S.svv!==ver||S.srsig!==rsig){ S.fprods=prod==='all'?[]:[prod]; S.ftypes=[]; S.fvers=ver?[ver]:[]; S.ffmt=[]; S.fsrc=rsrc?rsrc.split(','):(ver?['Documentation']:[]); S.fdt=rdt?rdt.split(','):[]; S.fdate={from:'',to:''}; }
+  S.srsig=rsig; S.sscope=prod; S.svv=ver; S.lv='search'; S.lastSearch=location.hash;
   var nadv=advCount(), pscope=prod!=='all', has=q.trim().length>0||nadv>0||pscope;
-  var base=q.trim()?searchDocs(q,'all'):((nadv||pscope)?DOCS.slice():[]), fb=false;
+  var base=q.trim()?searchDocs(q,'all'):((nadv||pscope)?DOCS.slice():[]), fb=false, ex=[], sts=[];
   if(pscope&&!q.trim()){ var pr0=prodByName(prod), seen0={}; base.forEach(function(d){seen0[d.title.toLowerCase()]=1;}); if(pr0) pr0.v.forEach(function(v){ ['Release notes','Installation and licensing','Getting started','Troubleshooting','Online Help (HTML)'].forEach(function(k){ var x=doc('p:'+prod+':'+k+':'+v); if(!seen0[x.title.toLowerCase()]){ base.push(x); } }); }); }
-  if(q.trim()&&!base.length){ base=popularDocs(); fb=true; }
+  base=base.filter(function(d){return !isLocked(d);});
+  if(!nadv&&(q.trim()||pscope)) ex=searchExtra(q,pscope?prod:'all');
+  if(q.trim()&&!base.length&&!ex.length){ base=popularDocs().filter(function(d){return !isLocked(d);}); fb=true; }
   if(nadv) base=base.filter(advOk);
+  if(q.trim()&&!fb) sts=topicHits(q,base);
+  base=base.concat(sts,ex);
+  var selDoc=S.fsrc.indexOf('Documentation')>-1, onlyDoc=S.fsrc.length===1&&selDoc, onlyDisc=S.fsrc.length===1&&S.fsrc[0]==='Discussions';
+  if(!selDoc) S.fdt=[]; if(!onlyDoc){ S.fvers=[]; S.ffmt=[]; } if(!onlyDisc) S.fdate={from:'',to:''};
   function inP(d){return !S.fprods.length||S.fprods.indexOf(d.prod)>-1;}
   function inV(d){return !S.fvers.length||S.fvers.indexOf(docVer(d))>-1;}
   function inT(d){return !S.ftypes.length||S.ftypes.indexOf(d.kind)>-1;}
   function inF(d){return !S.ffmt.length||S.ffmt.indexOf(docFmt(d))>-1;}
   function inB(d){return !S.onlyBm||S.watch.indexOf(d.id)>-1;}
-  var all=base.filter(function(d){return inP(d)&&inV(d)&&inT(d)&&inF(d)&&inB(d);});
-  if(S.sort==='new') all=all.slice().sort(function(a,b){return docDate(b).t-docDate(a).t;});
+  function inS(d){return !S.fsrc.length||S.fsrc.indexOf(docSrc(d))>-1;}
+  function inDt(d){return docSrc(d)!=='Documentation'||!S.fdt.length||S.fdt.indexOf(dtOf(d))>-1;}
+  function inDa(d){ var f=S.fdate.from?new Date(S.fdate.from+'T00:00:00').getTime():0, t2=S.fdate.to?new Date(S.fdate.to+'T23:59:59').getTime():0, x=itemT(d); return (!f||x>=f)&&(!t2||x<=t2); }
+  function okc(d,sk){ return (sk==='p'||inP(d))&&(sk==='v'||inV(d))&&(sk==='f'||inF(d))&&(sk==='s'||inS(d))&&(sk==='t'||inDt(d))&&inT(d)&&inDa(d); }
+  var all=base.filter(function(d){return okc(d,'')&&inB(d);});
+  if(S.sort==='new') all=all.slice().sort(function(a,b){return itemT(b)-itemT(a);});
   else if(S.sort==='az') all=all.slice().sort(function(a,b){return a.title.localeCompare(b.title);});
-  var sig=[q,S.fprods,S.fvers,S.ftypes,S.ffmt,JSON.stringify(S.adv),S.sort,S.onlyBm].join('|'); if(sig!==S._sig){ S._sig=sig; S.page=1; }
+  else all=mixRes(all);
+  var sig=[q,S.fprods,S.fvers,S.ftypes,S.ffmt,S.fsrc,S.fdt,JSON.stringify(S.fdate),JSON.stringify(S.adv),S.sort,S.onlyBm].join('|'); if(sig!==S._sig){ S._sig=sig; S.page=1; }
   var total=all.length, pages=Math.max(1,Math.ceil(total/S.per)); if(S.page>pages) S.page=pages;
   var res=all.slice((S.page-1)*S.per,S.page*S.per);
-  var pc={},vc={},tcount={},fc={};
-  base.filter(function(d){return inV(d)&&inT(d)&&inF(d);}).forEach(function(d){pc[d.prod]=(pc[d.prod]||0)+1;});
-  base.filter(function(d){return inP(d)&&inT(d)&&inF(d);}).forEach(function(d){var v=docVer(d); if(v) vc[v]=(vc[v]||0)+1;});
-  base.filter(function(d){return inP(d)&&inV(d)&&inF(d);}).forEach(function(d){tcount[d.kind]=(tcount[d.kind]||0)+1;});
-  base.filter(function(d){return inP(d)&&inV(d)&&inT(d);}).forEach(function(d){var f=docFmt(d); fc[f]=(fc[f]||0)+1;});
-  var tAll=base.filter(function(d){return inP(d)&&inV(d)&&inF(d);}).length;
+  var pc={},vc={},tcount={},fc={},sc={},dtc={};
+  base.filter(function(d){return okc(d,'p');}).forEach(function(d){pc[d.prod]=(pc[d.prod]||0)+1;});
+  base.filter(function(d){return okc(d,'v');}).forEach(function(d){var v=docVer(d); if(v&&docSrc(d)==='Documentation') vc[v]=(vc[v]||0)+1;});
+  base.filter(function(d){return okc(d,'f');}).forEach(function(d){var f=docFmt(d); if(f&&docSrc(d)==='Documentation') fc[f]=(fc[f]||0)+1;});
+  base.filter(function(d){return okc(d,'s');}).forEach(function(d){var k=docSrc(d); sc[k]=(sc[k]||0)+1;});
+  base.filter(function(d){return okc(d,'t')&&docSrc(d)==='Documentation';}).forEach(function(d){var k=dtOf(d); dtc[k]=(dtc[k]||0)+1;});
   function facet(g,title,counts,sel,keys0,limit){
-    var keys=keys0.slice().sort(function(a,b){return ((counts[b]||0)>0)-((counts[a]||0)>0)||keys0.indexOf(a)-keys0.indexOf(b);});
+    var keys=(g==='src')?keys0.slice():keys0.filter(function(k){return (counts[k]||0)>0||sel.indexOf(k)>-1;}); keys=keys.slice().sort(function(a,b){return (sel.indexOf(b)>-1)-(sel.indexOf(a)>-1)||((counts[b]||0)>0)-((counts[a]||0)>0)||keys0.indexOf(a)-keys0.indexOf(b);});
     var fq=(g==='prod'?(S.fpq||'').trim().toLowerCase():'');
     if(fq) keys=keys.filter(function(k){return k.toLowerCase().indexOf(fq)>-1;});
     var more=limit&&keys.length>limit&&!S.fmore&&!fq, shown=more?keys.slice(0,limit):keys;
     var col=!!S.fcol[g], ns=sel.length, bid='fb-'+g;
-    return '<div class="fgroup"><h2 class="lfh"><button type="button" class="lfb" id="fh-'+g+'" data-a="fcol" data-g="'+g+'" aria-expanded="'+(!col)+'" aria-controls="'+bid+'"><span>'+title+(ns?'<em class="lnsel" aria-label="'+ns+' selected">'+ns+'</em>':'')+'</span>'+CHEV+'</button>'+(ns?'<button type="button" class="gclr" data-a="fgclr" data-g="'+g+'" aria-label="Clear '+title+' filters">Clear</button>':'')+'</h2><div class="lbody" id="'+bid+'" role="group" aria-labelledby="fh-'+g+'"'+(col?' hidden':'')+'>'+(g==='prod'?'<label class="sr" for="fpq">Search products</label><input id="fpq" class="lfin" type="search" placeholder="Search products" autocomplete="off" value="'+esc(S.fpq||'')+'">':'')+'<div class="fscroll">'+(shown.length?'':'<p class="note" style="margin:4px 0">No matches.</p>')+shown.map(function(k){
+    return '<div class="fgroup'+(g==='dt'?' fchild':'')+'"><h2 class="lfh"><button type="button" class="lfb" id="fh-'+g+'" data-a="fcol" data-g="'+g+'" aria-expanded="'+(!col)+'" aria-controls="'+bid+'"><span>'+title+(ns?'<em class="lnsel" aria-label="'+ns+' selected">'+ns+'</em>':'')+'</span>'+CHEV+'</button>'+(ns?'<button type="button" class="gclr" data-a="fgclr" data-g="'+g+'" aria-label="Clear '+title+' filters">Clear</button>':'')+'</h2><div class="lbody" id="'+bid+'" role="group" aria-labelledby="fh-'+g+'"'+(col?' hidden':'')+'>'+(g==='prod'?'<label class="sr" for="fpq">Search products</label><input id="fpq" class="lfin" type="search" placeholder="Search products" autocomplete="off" value="'+esc(S.fpq||'')+'">':'')+'<div class="fscroll">'+(shown.length?'':'<p class="note" style="margin:4px 0">No matches.</p>')+shown.map(function(k){
       var on=sel.indexOf(k)>-1, c=counts[k]||0;
       return '<label class="fchk'+(c?'':' zero')+'"><input type="checkbox" data-a="ffacet" data-g="'+g+'" data-k="'+esc(k)+'"'+(on?' checked':'')+'><span>'+esc(k)+'</span><span class="cnt">'+c+'</span></label>';
     }).join('')+'</div>'+(limit&&keys.length>limit&&!fq?'<button type="button" class="fmore" data-a="fmore" aria-expanded="'+(!more)+'">'+(more?'Show More »':'« Show Less')+'</button>':'')+'</div></div>';
   }
-  var nsel=S.fprods.length+S.fvers.length+S.ffmt.length;
+  function dateFacet(){
+    var col=!!S.fcol.date, nd=(S.fdate.from?1:0)+(S.fdate.to?1:0);
+    return '<div class="fgroup"><h2 class="lfh"><button type="button" class="lfb" id="fh-date" data-a="fcol" data-g="date" aria-expanded="'+(!col)+'" aria-controls="fb-date"><span>Post date'+(nd?'<em class="lnsel" aria-label="'+nd+' selected">'+nd+'</em>':'')+'</span>'+CHEV+'</button>'+(nd?'<button type="button" class="gclr" data-a="fgclr" data-g="date" aria-label="Clear Post date filters">Clear</button>':'')+'</h2><div class="lbody" id="fb-date" role="group" aria-labelledby="fh-date"'+(col?' hidden':'')+'><div class="fdates"><label for="fd-from">From</label><input type="date" id="fd-from" data-fd="from" value="'+esc(S.fdate.from)+'"><label for="fd-to">To</label><input type="date" id="fd-to" data-fd="to" value="'+esc(S.fdate.to)+'"></div></div></div>';
+  }
+  var nsel=S.fprods.length+S.fvers.length+S.ffmt.length+S.fsrc.length+S.fdt.length+(S.fdate.from?1:0)+(S.fdate.to?1:0);
   var advchips=['exact','all','any','none'].filter(function(k){return S.adv[k].trim();}).map(function(k){return '<button type="button" class="fchip" data-a="advrm" data-k="'+k+'" aria-label="Remove: '+ADVL[k]+' '+esc(S.adv[k])+'">'+ADVL[k]+': '+esc(S.adv[k])+' <span aria-hidden="true">✕</span></button>';}).concat(S.adv.title?['<button type="button" class="fchip" data-a="advrm" data-k="title" aria-label="Remove: titles only">Titles only <span aria-hidden="true">✕</span></button>']:[]).join('');
   var chips=(nsel||nadv||S.onlyBm)?'<div class="fsel" aria-label="Selected filters"><span class="note">Filters:</span>'
+    +S.fsrc.map(function(k){return '<button type="button" class="fchip" data-a="frm" data-g="src" data-k="'+esc(k)+'" aria-label="Remove filter: '+esc(k)+'">'+esc(k)+' <span aria-hidden="true">✕</span></button>';}).join('')
+    +S.fdt.map(function(k){return '<button type="button" class="fchip" data-a="frm" data-g="dt" data-k="'+esc(k)+'" aria-label="Remove filter: '+esc(k)+'">'+esc(k)+' <span aria-hidden="true">✕</span></button>';}).join('')
     +S.fprods.map(function(k){return '<button type="button" class="fchip" data-a="frm" data-g="prod" data-k="'+esc(k)+'" aria-label="Remove filter: '+esc(k)+'">'+esc(k)+' <span aria-hidden="true">✕</span></button>';}).join('')
     +S.ffmt.map(function(k){return '<button type="button" class="fchip" data-a="frm" data-g="fmt" data-k="'+esc(k)+'" aria-label="Remove filter: '+esc(k)+'">'+esc(k)+' <span aria-hidden="true">✕</span></button>';}).join('')
     +S.fvers.map(function(k){return '<button type="button" class="fchip" data-a="frm" data-g="ver" data-k="'+esc(k)+'" aria-label="Remove filter: version '+esc(k)+'">Version '+esc(k)+' <span aria-hidden="true">✕</span></button>';}).join('')
+    +((S.fdate.from||S.fdate.to)?'<button type="button" class="fchip" data-a="frm" data-g="date" data-k="" aria-label="Remove filter: post date">Posted '+(S.fdate.from?'from '+esc(S.fdate.from):'')+(S.fdate.to?' to '+esc(S.fdate.to):'')+' <span aria-hidden="true">✕</span></button>':'')
     +advchips+(S.onlyBm?'<button type="button" class="fchip" data-a="tgbm" aria-label="Remove filter: bookmarked only">Bookmarked only <span aria-hidden="true">✕</span></button>':'')+'<button type="button" class="fclear" data-a="fclear">Clear all</button></div>':'';
   var SLIDERS='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>';
   var h='<section class="hero shero">'+HEX+'<div class="wrap in"><h1 class="sr">Search results</h1>'+searchBox(q,true,S.sscope||'all','search2')+'</div></section>';
@@ -2325,7 +2538,7 @@ function searchView(q,prod,ver){
   h+='<div class="slayout'+(has?'':' noside')+'">';
   if(has){
     h+='<button type="button" class="btn ghost fbtn" data-a="ftoggle" aria-expanded="'+S.fopen+'" style="min-height:44px">Filters'+(nsel?' ('+nsel+')':'')+'</button>'
-     +'<aside class="sfilters'+(S.fopen?' open':'')+'" aria-label="Filters"><div class="refh"><b>Refine results</b><button type="button" class="refr" data-a="fclear">Reset filters</button></div>'+facet('prod','Products',pc,S.fprods,FACET_PRODUCTS,9)+facet('fmt','Format',fc,S.ffmt,['HTML','PDF'])+facet('ver','Version',vc,S.fvers,VERS)+(nsel?'<button type="button" class="btn ghost" data-a="fclear" style="min-height:40px">Clear all filters</button>':'')+'</aside>';
+     +'<aside class="sfilters'+(S.fopen?' open':'')+'" aria-label="Filters"><div class="refh"><b>Refine results</b><button type="button" class="refr" data-a="fclear">Reset filters</button></div>'+facet('src','Source',sc,S.fsrc,SRCS)+(selDoc?facet('dt','Documentation type',dtc,S.fdt,['Full Publication','Single Topic']):'')+facet('prod','Products',pc,S.fprods,FACET_PRODUCTS,9)+(onlyDoc?facet('ver','Version',vc,S.fvers,VERS)+facet('fmt','Format',fc,S.ffmt,['HTML','PDF']):'')+(onlyDisc?dateFacet():'')+(nsel?'<button type="button" class="btn ghost" data-a="fclear" style="min-height:40px">Clear all filters</button>':'')+'</aside>';
   }
   h+='<section class="sres" aria-live="polite">';
   if(has){
@@ -2339,14 +2552,14 @@ function searchView(q,prod,ver){
      +'<button type="button" class="ic" data-a="savesrch" aria-label="Save this search" title="Save this search">'+SAVE+'</button>'
      +'<span class="menu-wrap"><button type="button" class="sortb" data-a="vmenu" data-n="sort" aria-haspopup="menu" aria-expanded="'+(S.menu==='sort')+'">Sort by: <b>'+SORTS[S.sort]+'</b> '+CHEV+'</button>'+sortMenu+'</span></div></div>';
   } else h+='<p class="note" style="margin:0">Type a keyword to search the documentation.</p>';
-  h+=chips+((has&&!fb&&res.length&&!S.noSu&&S.page===1&&(q.trim()||nadv))?suGpt(q,all,total):'');
-  h+='<div class="grid">'+res.map(resCard).join('')+'</div>';
-  if(has&&!fb&&res.length&&total<S.per&&!nsel&&!nadv&&!S.onlyBm&&!S.ftypes.length){
+  h+=chips+((has&&!fb&&res.length&&!S.noSu&&S.page===1&&(q.trim()||nadv)&&all.some(function(d){return !d.parent&&!d.src;}))?suGpt(q,all.filter(function(d){return !d.parent&&!d.src;}),all.filter(function(d){return !d.parent&&!d.src;}).length):'');
+  h+='<div class="grid">'+res.map(anyCard).join('')+'</div>';
+  if(has&&!fb&&res.length&&total<S.per&&!nsel&&!nadv&&!S.onlyBm&&!S.ftypes.length&&!S.fsrc.length){
     var have={}; res.forEach(function(d){have[d.id]=1;});
     var more=popularDocs().concat(DOCS).filter(function(d,i,a){return !have[d.id]&&a.indexOf(d)===i;}).slice(0,S.per-res.length);
     h+='<h2 class="relh">Related documents</h2><div class="grid">'+more.map(resCard).join('')+'</div>';
   }
-  if(has&&!res.length) h+='<div class="card res"><b>No documents matched.</b><p>Try different keywords'+((nsel||nadv||S.onlyBm||S.ftypes.length)?', clear the filters':'')+', browse by product on the <a href="#/">home page</a>, or ask AI.</p></div>';
+  if(has&&!res.length) h+='<div class="card res noresult"><b>Sorry, no active results found.</b><p>Try the following:</p><ul><li>Make sure all words are spelled correctly.</li><li>Try different keywords.</li><li>Try more general keywords.</li>'+((nsel||nadv||S.onlyBm)?'<li>Clear some filters to see more results.</li>':'')+'</ul><p>You can also browse by product on the <a href="#/">home page</a> or ask AI.</p></div>';
   if(pages>1){
     var pl=[1]; for(var i=Math.max(2,S.page-1);i<=Math.min(pages-1,S.page+1);i++) pl.push(i); if(pages>1) pl.push(pages);
     if(S.page<=3){ pl=[]; for(var j=1;j<=Math.min(5,pages);j++) pl.push(j); if(pages>5) pl.push(pages); }
@@ -2407,7 +2620,9 @@ function fbHtml(id){
   if(f.done){
     return '<div class="fbdone" role="status" tabindex="-1" id="fbdone"><span class="ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Feedback submitted</b><br><span class="note">Thank you. Your feedback helps us improve this page.</span></span></div>';
   }
+  var fd0=doc(id), fv0=S.dvv[id]||docVer(fd0), fctx='<p class="fbctx">Your feedback is sent for <b>'+esc(fd0.title)+'</b> ('+esc(fd0.prod)+(fv0?', version '+esc(fv0):'')+'). You do not need to sign in.</p>';
   var h='<div class="fbq"><h2 id="fbh">Was this page helpful?</h2><div class="fbbtns"><button type="button" class="fbb'+(f.v==='up'?' on':'')+'" data-a="fbvote" data-v="up" aria-pressed="'+(f.v==='up')+'">'+up+'Yes</button><button type="button" class="fbb'+(f.v==='down'?' on':'')+'" data-a="fbvote" data-v="down" aria-pressed="'+(f.v==='down')+'">'+down+'No</button></div></div>';
+  if(f.v) h+=fctx;
   if(f.v==='up'){
     h+='<div class="fbform"><label for="fbt" class="fbl">Anything you would like to add? <span class="note">(optional)</span></label><textarea id="fbt" data-a="fbtext" rows="3" maxlength="500" placeholder="Tell us what worked well">'+esc(f.text)+'</textarea><div class="fbact"><button type="button" class="btn fill" data-a="fbsubmit">Submit feedback</button></div></div>';
   } else if(f.v==='down'){
@@ -2503,8 +2718,73 @@ function pdfZoom(dir){
 }
 document.addEventListener('scroll',function(e){ if(e.target&&e.target.classList&&e.target.classList.contains('pdfscroll')) pdfSync(); },true);
 window.addEventListener('resize',function(){ if(document.getElementById('pdfv')) pdfZoom(0); });
-document.addEventListener('change',function(e){ if(e.target&&e.target.id==='pdfpg'){ pdfGo(parseInt(e.target.value,10)||1); } });
+document.addEventListener('change',function(e){ var fdn=e.target&&e.target.getAttribute&&e.target.getAttribute('data-fd'); if(fdn){ S.fdate[fdn]=e.target.value; var fid=e.target.id; render(); var fe=document.getElementById(fid); if(fe) fe.focus(); return; } if(e.target&&e.target.id==='pdfpg'){ pdfGo(parseInt(e.target.value,10)||1); } });
 document.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target&&e.target.id==='pdfpg'){ e.preventDefault(); pdfGo(parseInt(e.target.value,10)||1); } });
+
+/* ---------- announcement banner, cookie consent, admin ---------- */
+function annHtml(){
+  var a=S.sAnn; if(!a||!a.on||S.sAnnClosed||!a.text) return '';
+  return '<div class="sitean '+(a.sev==='warn'?'warn':'info')+'" role="region" aria-label="Announcement"><div class="wrap sanin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10zM17 9a4 4 0 0 1 0 6"/></svg><p><b>'+(a.sev==='warn'?'Important: ':'Notice: ')+'</b>'+esc(a.text)+'</p><button type="button" class="sanx" data-a="annclose" aria-label="Dismiss announcement"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>';
+}
+function paintBars(){
+  var ab=document.getElementById('annbar'); if(ab) ab.innerHTML=annHtml();
+  var ck=document.getElementById('cookiebar');
+  if(S.cookie){ if(ck) ck.remove(); return; }
+  if(!ck){ ck=document.createElement('div'); ck.id='cookiebar'; ck.className='cookieb'; ck.setAttribute('role','region'); ck.setAttribute('aria-label','Cookie consent'); document.body.appendChild(ck);
+    ck.innerHTML='<div class="cookin"><div><b>We use cookies</b><p>Essential cookies keep this site working. With your permission we also use analytics cookies to improve the documentation. You can change your choice at any time from the Privacy Notice.</p></div><div class="cookbtns"><button type="button" class="cbtn out" data-a="cookie" data-v="decline">Decline non-essential</button><button type="button" class="cbtn solid" data-a="cookie" data-v="accept">Accept all</button></div></div>'; }
+}
+function adminView(){
+  var a=S.sAnn||{};
+  return '<main class="wrap page" id="admmain" tabindex="-1" style="max-width:760px"><nav class="crumb" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">/</span><b>Manage announcements</b></nav><h1 style="font-size:28px;margin:12px 0 6px">Site announcement</h1><p class="note" style="margin:0 0 18px">The announcement appears at the top of every page for all visitors. Administrator sign-in is not part of this prototype.</p>'
+   +'<form class="card admf" data-a="annform" novalidate><label for="annt" class="fbl">Message</label><textarea id="annt" rows="3" maxlength="240" aria-describedby="annh">'+esc(a.text||'')+'</textarea><span class="note" id="annh">Up to 240 characters. Keep it short and factual.</span>'
+   +'<label for="anns" class="fbl" style="margin-top:12px">Type</label><select id="anns"><option value="info"'+(a.sev!=='warn'?' selected':'')+'>Information</option><option value="warn"'+(a.sev==='warn'?' selected':'')+'>Important warning</option></select>'
+   +'<div class="fbact" style="gap:10px;margin-top:16px"><button type="submit" class="btn fill" data-a="annpub">Publish announcement</button><button type="button" class="btn reg" data-a="annrm">Remove announcement</button></div><p class="note" id="annst" role="status" style="margin:10px 0 0">'+(a.on&&a.text?'An announcement is live.':'No announcement is live.')+'</p></form></main>';
+}
+function makePdf(title,lines){
+  function esc2(t){ return t.replace(/[^\x20-\x7E]/g,' ').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)'); }
+  var per=48, pages=[]; for(var i=0;i<lines.length;i+=per) pages.push(lines.slice(i,i+per)); if(!pages.length) pages=[[title]];
+  var objs=[], n=pages.length;
+  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  objs[2]='<< /Type /Pages /Kids ['+pages.map(function(_,k){return (5+k*2)+' 0 R';}).join(' ')+'] /Count '+n+' >>';
+  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+  objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>';
+  pages.forEach(function(pl,k){
+    var st='BT /F1 10.5 Tf 50 800 Td 15 TL\n'; pl.forEach(function(l,j){ var b=l.charAt(0)==='#'; st+=(b?'/F2 13 Tf ':'/F1 10.5 Tf ')+'('+esc2(b?l.slice(1):l)+') Tj T*\n'; }); st+='ET';
+    objs[5+k*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+k*2)+' 0 R >>';
+    objs[6+k*2]='<< /Length '+st.length+' >>\nstream\n'+st+'\nendstream';
+  });
+  var out='%PDF-1.4\n', off=[]; for(var o=1;o<objs.length;o++){ off[o]=out.length; out+=o+' 0 obj\n'+objs[o]+'\nendobj\n'; }
+  var xr=out.length; out+='xref\n0 '+objs.length+'\n0000000000 65535 f \n'; for(var q=1;q<objs.length;q++) out+=('0000000000'+off[q]).slice(-10)+' 00000 n \n';
+  out+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+  return new Blob([out],{type:'application/pdf'});
+}
+function wrapTxt(t,n){ var w=t.split(' '),l='',o=[]; w.forEach(function(x){ if((l+' '+x).length>n){ o.push(l); l=x; } else l=l?l+' '+x:x; }); if(l) o.push(l); return o; }
+function docPdfBlob(id){
+  var d=doc(id), ver=S.dvv[id]||docVer(d), L=['#'+d.title,d.prod+(ver?' - Version '+ver:'')+' - Hexagon Documentation Center','Updated '+docDate(d).txt.split(' ')[0],''];
+  docTopics(d).forEach(function(t){ L.push('#'+t.title); wrapTxt(plain(t.html),92).forEach(function(x){L.push(x);}); L.push(''); });
+  return makePdf(d.title,L);
+}
+function genPdf(id,btn){
+  var d=doc(id); if(!d) return; if(S.pdfBusy) return; S.pdfBusy=true;
+  var live=$('#toast'); toast('Generating PDF. This can take a moment…');
+  if(btn){ btn.setAttribute('aria-busy','true'); btn.classList.add('busy'); }
+  setTimeout(function(){
+    S.pdfBusy=false; if(btn){ btn.removeAttribute('aria-busy'); btn.classList.remove('busy'); }
+    try{ var u=URL.createObjectURL(docPdfBlob(id)), a=document.createElement('a'); a.href=u; a.download=d.title.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.pdf'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(u);},4000); toast('PDF ready. Your download has started.'); S.lastPdf=a.download; }
+    catch(x){ toast('The PDF could not be generated. Please try again.'); }
+  },1200);
+}
+function dpsHtml(id){
+  var q=(S.dps[id]||'').trim(); if(!q) return '';
+  var d=doc(id), tk=q.toLowerCase().split(/\s+/).filter(Boolean), tp=docTopics(d), hits=[];
+  tp.forEach(function(t,i){ var hay=(t.title+' '+plain(t.html)).toLowerCase(); if(tk.every(function(x){return hay.indexOf(x)>-1;})) hits.push({i:i,t:t,snip:firstSent(plain(t.html))}); });
+  return '<div class="dpsbox"><p class="dpsn" role="status">'+(hits.length?hits.length+' topic'+(hits.length===1?'':'s')+' in this publication match “'+esc(q)+'”.':'No topics in this publication match “'+esc(q)+'”.')+'</p>'
+   +(hits.length?'<ul class="dpsl">'+hits.map(function(h){return '<li><a href="#/doc/'+enc(id)+'" data-a="dtopic" data-t="'+h.i+'" data-c="-1"><b>'+esc(h.t.title)+'</b><span>'+esc(shortTxt(h.snip,150))+'</span></a></li>';}).join('')+'</ul>':'')
+   +'<a class="dpsall" href="#/search?q='+enc(q)+'">Search all content for “'+esc(q)+'”</a></div>';
+}
+function dpsForm(id){
+  return '<form class="dps" role="search" aria-label="Search this publication" data-a="dpsform"><label class="sr" for="dps">Search this publication</label><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dps" type="search" autocomplete="off" placeholder="Search in this publication" value="'+esc(S.dps[id]||'')+'"></form><div id="dpsres">'+dpsHtml(id)+'</div>';
+}
 function docView(id){
   var d=doc(id); if(!d) return notFound();
   S.viewed=S.viewed.filter(function(x){return x.id!==id;}); S.viewed.unshift({id:id,lab:'Viewed this session'}); S.viewed=S.viewed.slice(0,6);
@@ -2541,9 +2821,10 @@ function docView(id){
    +'<span class="menu-wrap"><button type="button" class="tbtn ib" data-a="vmenu" data-n="mydocs" aria-haspopup="menu" aria-expanded="'+(S.menu==='mydocs')+'" aria-label="Add to My Docs" data-tip="Add to My Docs">'+(inMy?BMI.replace('FILL','currentColor'):ico('<path d="M6 3h9a1 1 0 0 1 1 1v3M6 3a1 1 0 0 0-1 1v17l6-4 6 4V10M17 3v6M14 6h6"/>'))+'</button>'+myMenu+'</span>'
    +'<button type="button" class="tbtn ib" data-a="dwatch" aria-pressed="'+on+'" aria-label="'+(on?'Stop watching this document':'Watch this document')+'" data-tip="'+(on?'Watching':'Watch')+'">'+(on?'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>':ico('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'))+'</button>'
    +'<button type="button" class="tbtn ib" data-a="dpdf" aria-label="Download PDF" data-tip="Download PDF">'+ico('<path d="M6 3h9l4 4v14H6z"/><path d="M9 14h6M9 17h4"/>')+'</button>'
+   +'<button type="button" class="tbtn ib" data-a="dprint" aria-label="Print this page" data-tip="Print">'+ico('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>')+'</button>'
    +'<span class="menu-wrap"><button type="button" class="tbtn ib" data-a="vmenu" data-n="share" aria-haspopup="menu" aria-expanded="'+(S.menu==='share')+'" aria-label="Share" data-tip="Share">'+ico('<circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="m8.2 10.8 6.6-3.6M8.2 13.2l6.6 3.6"/>')+'</button>'+shareMenu+'</span>'
    +'<a class="tbtn ib" href="#fb" data-a="dfb" aria-label="Give feedback" data-tip="Feedback">'+ico('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')+'</a></div></div>'
-   +vban+'<header class="dhero'+(ispdf?' dheropdf':'')+'">'+(ispdf?'':'<span class="deye">'+esc(d.prod)+' · '+esc(d.kind)+'</span>')+'<h1 class="dtt"'+(ispdf?' title="'+esc(d.title)+'"':'')+'>'+esc(ispdf?d.title:cur.title)+'</h1>'
+   +vban+dpsForm(id)+'<header class="dhero'+(ispdf?' dheropdf':'')+'">'+(ispdf?'':'<span class="deye">'+esc(d.prod)+' · '+esc(d.kind)+'</span>')+'<h1 class="dtt"'+(ispdf?' title="'+esc(d.title)+'"':'')+'>'+esc(ispdf?d.title:cur.title)+'</h1>'
    +'<div class="dmeta"><span>'+ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')+(ispdf?(tp.length+1)+' pages':rt+' min read')+'</span><span>'+ico('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')+docViews(d)+' views</span><span>Updated '+docDate(d).txt.split(' ')[0]+'</span></div>'
    +docChips(d)
    +(ispdf?'':'<div class="dcta"><a class="dlink" href="'+esc(u)+'" target="_blank" rel="noopener">'+(ispdf?'Open PDF in new tab ':'Open original page ')+ico('<path d="M7 17 17 7M8 7h9v9"/>')+'</a></div>')+'</header>'
@@ -2908,7 +3189,7 @@ function libSyncScope(){ var w=$('.lhero .scopewrap'); if(!w) return; var c=libS
 function libraryView(){ if(LIBS.keep) LIBS.keep=false; else LIBS.page=1; LIBS.tab='active'; setTimeout(libSyncScope,0); return '<section class="hero lhero">'+HEX+'<div class="wrap in"><h1>Library</h1><p>Browse every product, version and document type, or search the documentation.</p>'+searchBox('',true,libScopeCur().v)+'</div></section><div id="libroot">'+libInner()+'</div>'; }
 function libRefresh(fid){ var r=$('#libroot'); if(!r) return; var ae=document.activeElement, id=fid||(ae&&ae.id), pos=ae&&ae.selectionStart; r.innerHTML=libInner(); libSyncScope(); if(id){ var e=document.getElementById(id); if(e){ e.focus(); try{ if(pos!=null&&e.setSelectionRange) e.setSelectionRange(pos,pos);}catch(x){} } } }
 function libToggle(g,v){ var i=LIBS[g].indexOf(v); if(i>-1) LIBS[g].splice(i,1); else LIBS[g].push(v); LIBS.page=1; }
-document.addEventListener('input',function(e){ var t=e.target; if(t&&t.id==='fpq'){ S.fpq=t.value; var pos=t.selectionStart; render(); var n=document.getElementById('fpq'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(x){} } return; } if(!t.getAttribute||!t.getAttribute('data-lib')) return; var k=t.getAttribute('data-lib'); if(k==='q'||k==='pq'){ LIBS[k]=t.value; LIBS.page=1; libRefresh(); } });
+document.addEventListener('input',function(e){ var t=e.target; if(t&&t.id==='dps'){ var did=curDocId(); S.dps[did]=t.value; var rs=document.getElementById('dpsres'); if(rs) rs.innerHTML=dpsHtml(did); return; } if(t&&t.id==='fpq'){ S.fpq=t.value; var pos=t.selectionStart; render(); var n=document.getElementById('fpq'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(x){} } return; } if(!t.getAttribute||!t.getAttribute('data-lib')) return; var k=t.getAttribute('data-lib'); if(k==='q'||k==='pq'){ LIBS[k]=t.value; LIBS.page=1; libRefresh(); } });
 document.addEventListener('change',function(e){ var t=e.target; if(!t.getAttribute) return; var k=t.getAttribute('data-lib'); if(k==='sort'||k==='per'){ LIBS[k]=k==='per'?+t.value:t.value; LIBS.page=1; libRefresh(t.id||null); var s=$('[data-lib="'+k+'"]'); if(s) s.focus(); } });
 function notFound(){return '<div class="wrap page"><h1 class="pt">Page not found</h1><p><a href="#/">Back to the home page</a></p></div>';}
 
@@ -3034,7 +3315,7 @@ var LIBAPPL='';
 function viewFor0(hash){
   var r=parse(hash), seg=r.path.split('/').filter(Boolean);
   if(!seg.length) return home();
-  if(seg[0]==='search') return searchView(r.q.q||'',r.q.scope||'all',r.q.v);
+  if(seg[0]==='search') return searchView(r.q.q||'',r.q.scope||'all',r.q.v,r.q.src,r.q.dt);
   if(seg[0]==='product') return productView(decodeURIComponent(seg[1]||''),r.q.v);
   if(seg[0]==='doc') return docView(decodeURIComponent(seg.slice(1).join('/')));
   if(seg[0]!=='library') LIBAPPL='';
@@ -3042,6 +3323,7 @@ function viewFor0(hash){
   if(seg[0]==='mydocs') return mydocsView();
   if(seg[0]==='watchlist') return watchlistView();
   if(seg[0]==='prefs') return prefsView();
+  if(seg[0]==='admin') return adminView();
   return notFound();
 }
 var lastBase='';
@@ -3065,7 +3347,7 @@ function render(){
   var pvx=document.getElementById('pdfv'); if(pvx){ var sp=+pvx.getAttribute('data-start')||1; if(sp>1) pdfGo(sp); else pdfSync(); pdfZoom(0); }
   var key=base.split('?')[0];
   if(key!==lastBase){ lastBase=key; if(!isAsk) window.scrollTo(0,0); }
-  suPlay();
+  suPlay(); paintBars();
 }
 function curDocId(){ var parts=parse().path.split('/').filter(Boolean); return decodeURIComponent(parts.slice(1).join('/')); }
 function scopeFilter(mn,q){ q=q.trim().toLowerCase(); var n=0; [].forEach.call(mn.querySelectorAll('.mi'),function(m){ var ok=!q||m.getAttribute('data-t').toLowerCase().indexOf(q)>-1; m.hidden=!ok; if(ok) n++; }); var no=mn.querySelector('.sno'); if(no) no.hidden=n>0; }
@@ -3172,20 +3454,28 @@ document.addEventListener('click',function(e){
       S.chats=S.chats.filter(function(c){return c.id!==did;});
       if(S.cur===did){ clearInterval(S.timer); S.busy=false; var em=null; S.chats.forEach(function(c){ if(!em&&!c.msgs.length) em=c; }); if(em) S.cur=em.id; else newChat(); }
       paintThread(); toast('Chat deleted'); var ai=$('#askin'); if(ai) ai.focus(); break;
-    case 'fgclr': var gg=t.getAttribute('data-g'); if(gg==='prod') S.fprods=[]; else if(gg==='ver') S.fvers=[]; else if(gg==='fmt') S.ffmt=[]; else S.ftypes=[]; render(); var gh=document.getElementById('fh-'+gg); if(gh) gh.focus(); break;
+    case 'fgclr': var gg=t.getAttribute('data-g'); if(gg==='prod') S.fprods=[]; else if(gg==='ver') S.fvers=[]; else if(gg==='fmt') S.ffmt=[]; else if(gg==='src') S.fsrc=[]; else if(gg==='dt') S.fdt=[]; else if(gg==='date') S.fdate={from:'',to:''}; else S.ftypes=[]; render(); var gh=document.getElementById('fh-'+gg); if(gh) gh.focus(); break;
     case 'libgclr': var lg=t.getAttribute('data-g'); LIBS[lg]=[]; LIBS.page=1; libRefresh('lh-'+lg); break;
     case 'librm': var rg=t.getAttribute('data-g'), rv=t.getAttribute('data-v'); if(rg==='q') LIBS.q=''; else libToggle(rg,rv); LIBS.page=1; libRefresh(); var nf=$('.lfsel .fchip')||$('.lcount'); if(nf){ if(!nf.hasAttribute('tabindex')&&nf.tagName!=='BUTTON') nf.setAttribute('tabindex','-1'); nf.focus(); } break;
-    case 'ffacet': var g=t.getAttribute('data-g'), fk=t.getAttribute('data-k'), arr=g==='prod'?S.fprods:(g==='ver'?S.fvers:(g==='fmt'?S.ffmt:S.ftypes)), ix=arr.indexOf(fk); if(ix>-1) arr.splice(ix,1); else arr.push(fk); render(); var again=document.querySelector('[data-a=ffacet][data-g="'+g+'"][data-k="'+fk.replace(/"/g,'\\"')+'"]'); if(again) again.focus(); break;
-    case 'frm': var g2=t.getAttribute('data-g'), k2=t.getAttribute('data-k'), a2=g2==='prod'?S.fprods:(g2==='ver'?S.fvers:(g2==='fmt'?S.ffmt:S.ftypes)); var i3=a2.indexOf(k2); if(i3>-1) a2.splice(i3,1); render(); break;
-    case 'fclear': S.fprods=[]; S.ftypes=[]; S.fvers=[]; S.ffmt=[]; S.onlyBm=false; S.adv={exact:'',all:'',any:'',none:'',title:false}; render(); break;
+    case 'cookie': S.cookie=true; paintBars(); toast(t.getAttribute('data-v')==='accept'?'Cookie preferences saved: all cookies accepted.':'Cookie preferences saved: only essential cookies.'); break;
+    case 'annclose': S.sAnnClosed=true; paintBars(); break;
+    case 'annrm': S.sAnn={on:false,text:'',sev:'info'}; var as1=$('#annt'); if(as1) as1.value=''; paintBars(); var st1=$('#annst'); if(st1) st1.textContent='The announcement was removed.'; break;
+    case 'annpub': e.preventDefault(); var at=$('#annt'), as2=$('#anns'), st2=$('#annst'); if(!at.value.trim()){ if(st2) st2.textContent='Enter a message before publishing.'; at.focus(); break; } S.sAnn={on:true,text:at.value.trim(),sev:as2.value}; S.sAnnClosed=false; paintBars(); if(st2) st2.textContent='Published. The announcement is now live on every page.'; break;
+    case 'openst': e.preventDefault(); var sid=t.getAttribute('data-id'); dvState(sid).t=+t.getAttribute('data-t')||0; dvState(sid).c=-1; location.hash='#/doc/'+sid; break;
+    case 'opendisc': e.preventDefault(); toast('Opens the community thread (prototype)'); break;
+    case 'disload': var did=t.getAttribute('data-id'); S.discOpen[did]=!S.discOpen[did]; render(); var db=document.querySelector('[data-a=disload][data-id="'+did+'"]'); if(db) db.focus(); break;
+    case 'ffacet': var g=t.getAttribute('data-g'), fk=t.getAttribute('data-k'), arr=FARR(g), ix=arr.indexOf(fk); if(ix>-1) arr.splice(ix,1); else arr.push(fk); render(); var again=document.querySelector('[data-a=ffacet][data-g="'+g+'"][data-k="'+fk.replace(/"/g,'\\"')+'"]'); if(again) again.focus(); break;
+    case 'frm': var g2=t.getAttribute('data-g'), k2=t.getAttribute('data-k'), a2=FARR(g2); if(g2==='date') S.fdate={from:'',to:''}; var i3=a2.indexOf(k2); if(i3>-1) a2.splice(i3,1); render(); break;
+    case 'fclear': S.fsrc=[]; S.fdt=[]; S.fdate={from:'',to:''}; S.fprods=[]; S.ftypes=[]; S.fvers=[]; S.ffmt=[]; S.onlyBm=false; S.adv={exact:'',all:'',any:'',none:'',title:false}; render(); break;
     case 'ftoggle': S.fopen=!S.fopen; render(); break;
     case 'toc': e.preventDefault(); var ts=$('#ds'+t.getAttribute('data-i')); if(ts){ ts.scrollIntoView({behavior:'smooth',block:'start'}); } break;
-    case 'fbvote': var did2=curDocId(), f0=S.fb[did2]||(S.fb[did2]={v:null,reasons:[],text:'',done:false,err:false}), vv=t.getAttribute('data-v'); if(vv==='up'){ f0.v='up'; f0.done=true; paintFb(did2,'#fbdone'); toast('Feedback submitted'); break; } f0.v=(f0.v==='down'?null:'down'); f0.err=false; paintFb(did2,f0.v==='down'?'#fbt':'[data-v=down]'); break;
+    case 'fbvote': var did2=curDocId(), f0=S.fb[did2]||(S.fb[did2]={v:null,reasons:[],text:'',done:false,err:false}), vv=t.getAttribute('data-v'); f0.v=(f0.v===vv?null:vv); f0.err=false; paintFb(did2,f0.v?'#fbt':'[data-v='+vv+']'); break;
     case 'fbsubmit': var did3=curDocId(), f1=S.fb[did3]; if(false){} f1.err=false; f1.done=true; paintFb(did3,'#fbdone'); toast('Feedback submitted'); break;
     case 'fbcancel': var did4=curDocId(), f2=S.fb[did4]; f2.v=null; f2.reasons=[]; f2.text=''; f2.err=false; paintFb(did4,'[data-v=down]'); break;
     case 'clearq': var cf=t.closest('form'); cf.elements.q.value=''; t.hidden=true; cf.elements.q.focus(); SG.idx=-1; paintSug(cf); break;
-    case 'langbtn': var o=S.langOpen; closeMenus(); S.langOpen=!o; rerenderChrome(); break;
-    case 'lang': S.lang=t.getAttribute('data-l'); closeMenus(); rerenderChrome(); toast('Language set to '+S.lang+' (labels only in this prototype)'); e.preventDefault(); break;
+    case 'langbtn': var o=S.langOpen; closeMenus(); S.langOpen=!o; rerenderChrome(); if(S.langOpen){ var lmi=$('.langm .mi.on')||$('.langm .mi'); if(lmi) lmi.focus(); } else { var lb2=$('.tnlang'); if(lb2) lb2.focus(); } break;
+    case 'lang': S.lang=t.getAttribute('data-l'); closeMenus(); document.documentElement.setAttribute('data-ui-lang',S.lang); rerenderChrome(); toast('Interface language: '+S.lang+(S.lang!=='English'?' (labels only in this prototype)':'')); var lb=$('.tnlang'); if(lb) lb.focus(); e.preventDefault(); break;
+    case 'allcontent': S.allLang=t.checked; toast(S.allLang?'Showing content in all languages':'Showing content in '+S.lang+' only'); break;
     case 'acct': var o2=S.acctOpen; closeMenus(); S.acctOpen=!o2; rerenderChrome(); break;
     case 'signin': closeMenus(); openLogin(); break;
     case 'wlrm': var wi=S.watch.indexOf(t.getAttribute('data-id')); if(wi>-1) S.watch.splice(wi,1); toast('Removed from watchlist'); render(); break;
@@ -3193,7 +3483,7 @@ document.addEventListener('click',function(e){
     case 'annx': S.ann=false; render(); var h1=$('.hero h1'); if(h1){ h1.setAttribute('tabindex','-1'); h1.focus(); } break;
     case 'libbm': var lbid=t.getAttribute('data-id'); if(!S.signed){ toast('Sign in to add documents to My Docs.'); openLogin(); break; } if(mdHas(lbid)){ toast('Already in My Docs'); location.hash='#/mydocs'; } else mdAdd('all',lbid); break;
     case 'bm': if(location.hash.indexOf('#/library')===0) LIBS.keep=true; var bid=t.getAttribute('data-id'); if(!S.signed){ toast('Sign in to bookmark documents.'); openLogin(); break; } var bi=S.watch.indexOf(bid); if(bi>-1){ S.watch.splice(bi,1); toast('Bookmark removed'); } else { S.watch.push(bid); toast('Bookmarked. Saved to My watchlist.'); } render(); var bb=document.querySelector('[data-a=bm][data-id="'+bid.replace(/"/g,'\\"')+'"]'); if(bb) bb.focus(); break;
-    case 'dsetver': var dvid=curDocId(), dside=!!t.closest('.dside'); S.dvv[dvid]=t.getAttribute('data-v'); closeMenus(); toast('Showing version '+S.dvv[dvid]); render(); var dvb=$(dside?'.dsvb':'.dverb')||$('.dverb'); if(dvb) dvb.focus(); break;
+    case 'dsetver': var dvid=curDocId(), dside=!!t.closest('.dside'); S.dvv[dvid]=t.getAttribute('data-v'); closeMenus(); toast('Showing the same topic in version '+S.dvv[dvid]); render(); var dvb=$(dside?'.dsvb':'.dverb')||$('.dverb'); if(dvb) dvb.focus(); break;
     case 'dback': e.preventDefault(); var bk=S.nav.pop()||t.getAttribute('data-href')||'#/library'; if(bk.indexOf('#/doc/')===0&&bk===location.hash) bk='#/library'; S.backing=true; if(location.hash===bk){ S.backing=false; render(); } else location.hash=bk; window.scrollTo(0,0); break;
     case 'dnavtoggle': S._askNav=false; S.dnavOff=!S.dnavOff; var dg=$('.dgrid'); if(dg) dg.classList.toggle('nav-off',S.dnavOff); [].forEach.call(document.querySelectorAll('[data-a=dnavtoggle]'),function(b){ b.setAttribute('aria-expanded',!S.dnavOff); }); var nf=$(S.dnavOff?'.navtog':'.dbtog'); if(nf) nf.focus(); break;
     case 'otpsc': e.preventDefault(); var oe=document.querySelector(t.getAttribute('data-sel')); if(oe) oe.scrollIntoView({block:'start',behavior:'smooth'}); break;
@@ -3234,7 +3524,7 @@ document.addEventListener('click',function(e){
     case 'wlsel': S.wl.sel[t.getAttribute('data-id')]=!S.wl.sel[t.getAttribute('data-id')]; break;
     case 'wlfind': S.wl.q=($('#wlq')||{}).value||''; render(); var wq=$('#wlq'); if(wq){ wq.focus(); } break;
     case 'wlapply': var wsel=($('#wlact')||{}).value||'all', wact=wsel; S.wl.act=wact; var shown=S.watch.map(doc).filter(Boolean).filter(function(d){var qq=S.wl.q.trim().toLowerCase(); return !qq||d.title.toLowerCase().indexOf(qq)>-1||d.prod.toLowerCase().indexOf(qq)>-1;}).map(function(d){return d.id;}); var rmv=wact==='all'?shown:shown.filter(function(id){return S.wl.sel[id];}); if(!rmv.length){ toast(wact==='all'?'No items to unwatch.':'Select at least one topic first.'); break; } S.watch=S.watch.filter(function(id){return rmv.indexOf(id)<0;}); rmv.forEach(function(id){ delete S.wl.sel[id]; }); toast(rmv.length+' topic'+(rmv.length===1?'':'s')+' removed from watchlist'); render(); break;
-    case 'dtopic': e.preventDefault(); var dd=dvState(curDocId()); dd.t=+t.getAttribute('data-t'); dd.c=+t.getAttribute('data-c'); if(dd.ex) delete dd.ex[dd.t]; S.tocOpen=false; render(); window.scrollTo(0,0); var dm=$('#dmain'); if(dm) dm.focus({preventScroll:true}); var cdd=doc(curDocId()); if(cdd&&docFmt(cdd)==='PDF'){ pdfGo(dd.t+2); var pv3=document.getElementById('pdfv'); if(pv3) pv3.scrollIntoView({block:'start'}); } break;
+    case 'dtopic': e.preventDefault(); S.dps[curDocId()]=''; var dd=dvState(curDocId()); dd.t=+t.getAttribute('data-t'); dd.c=+t.getAttribute('data-c'); if(dd.ex) delete dd.ex[dd.t]; S.tocOpen=false; render(); window.scrollTo(0,0); var dm=$('#dmain'); if(dm) dm.focus({preventScroll:true}); var cdd=doc(curDocId()); if(cdd&&docFmt(cdd)==='PDF'){ pdfGo(dd.t+2); var pv3=document.getElementById('pdfv'); if(pv3) pv3.scrollIntoView({block:'start'}); } break;
     case 'dtog': var tv=dvState(curDocId()), ti=+t.getAttribute('data-i'); var cs=t.getAttribute('aria-expanded')==='true'; tv.ex=tv.ex||{}; tv.ex[ti]=!cs; render(); var tb=$('[data-a=dtog][data-i="'+ti+'"]'); if(tb) tb.focus(); break;
     case 'dtreetog': S.dtreeOff=!S.dtreeOff; render(); var tgb=$('[data-a=dtreetog]'); if(tgb) tgb.focus(); break;
     case 'dexp': dvState(curDocId()).ex={}; dvState(curDocId()).col=false; render(); var ex=$('[data-a=dexp]'); if(ex) ex.focus(); break;
@@ -3247,7 +3537,7 @@ document.addEventListener('click',function(e){
     case 'pdfzo': pdfZoom(-1); break;
     case 'pdfzi': pdfZoom(1); break;
     case 'pdfpage': e.preventDefault(); pdfGo(+t.getAttribute('data-p')); var pv2=document.getElementById('pdfv'); if(pv2&&pv2.scrollIntoView) pv2.scrollIntoView({block:'start'}); break;
-    case 'dpdf': toast('PDF export is not part of this prototype.'); break;
+    case 'dpdf': genPdf(curDocId(),t); break;
     case 'dprint': window.print(); break;
     case 'rsum': openSum(t.getAttribute('data-id')); break;
     case 'sumclose': closeSum(); break;
@@ -3364,6 +3654,7 @@ render();
 
 (function(){ var raf=0; function spy(){ raf=0; var r=document.querySelector('.dright'); if(!r||r.offsetParent===null) return; var links=r.querySelectorAll('[data-rj]'), act=-1, best=-1e9; for(var i=0;i<links.length;i++){ var rj=links[i].getAttribute('data-rj'), e=rj.indexOf('s:')===0?document.querySelector(rj.slice(2)):document.getElementById('st-'+rj); if(e){ var tp=e.getBoundingClientRect().top; if(tp<160&&tp>best){ best=tp; act=i; } } } var top=r.querySelector('[data-a=drtop]'); [].forEach.call(links,function(a,i){ a.classList.toggle('on',i===act); if(i===act) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current'); }); if(top) top.classList.toggle('on',act<0); }
 window.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(spy); },{passive:true}); })();
+document.addEventListener('submit',function(e){ var f=e.target; if(f&&f.getAttribute&&(f.getAttribute('data-a')==='dpsform'||f.getAttribute('data-a')==='annform')){ e.preventDefault(); if(f.getAttribute('data-a')==='annform'){ var b=f.querySelector('[data-a=annpub]'); if(b) b.click(); } } });
 </script>
 </body>
 </html>
