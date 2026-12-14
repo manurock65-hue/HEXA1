@@ -485,7 +485,7 @@ pre.cb{margin:0;padding:16px 18px;overflow:auto;color:#E6F3F8;font:14.5px/1.6 ui
 .mdh1{margin:0;padding:22px 0 20px;font-size:34px;font-weight:400;letter-spacing:-.01em;color:#111}
 .mdgrid{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:calc(100vh - 300px);background:#fff}
 .mdside{border-right:1px solid var(--line);background:#fff}
-.mdtabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.mdtabs{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line)}
 .mdtab{min-height:52px;border:0;border-bottom:3px solid transparent;background:none;font-weight:700;font-size:14.5px;color:#33444D}
 .mdtab[aria-selected=true]{border-bottom-color:var(--brand);color:var(--brand)}
 .mdfind{display:flex;margin:14px 14px 10px;border:1px solid #C9D6DC;border-radius:6px;overflow:hidden}
@@ -1891,6 +1891,41 @@ body:has(#cookiebar) #toast{bottom:140px}
 .pwrules li.ok .pwdot::after{content:"";position:absolute;left:3.5px;top:1px;width:3px;height:6px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
 .pfbtns{display:flex;gap:10px;margin-top:4px}
 .pfpw[hidden],.pfchg[hidden]{display:none}
+
+.mdpt{flex:1;text-align:left;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;line-height:1.4}
+.mdpt:hover{color:var(--brand);text-decoration:underline}
+.mdpt:focus-visible{outline:3px solid #111B22;outline-offset:2px}
+.mdpvk{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#00526F}
+.mdpvbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mdpvact{display:flex;gap:8px;flex-wrap:wrap}
+.mdpaper{max-width:760px;background:#fff;border:1px solid #C9D6DC;border-radius:6px;box-shadow:0 8px 26px rgba(0,50,70,.12);padding:34px 40px 28px}
+.mdpph{padding-bottom:16px;margin-bottom:8px;border-bottom:2px solid #00526F}
+.mdpph h2{margin:6px 0 6px;font-size:26px;line-height:1.25}
+.mdpph p{margin:0;font-size:13.5px;color:#4A5A63}
+.mdppb{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#00526F}
+.mdpps{padding:14px 0;border-bottom:1px solid var(--line)}.mdpps:last-child{border-bottom:0}
+.mdpps h3{margin:0 0 6px;padding:0;border:0;font-size:19px}
+.mdppb2>*:first-child{margin-top:0}.mdppb2 p{margin:0 0 10px}
+.mdppb2{font-size:15px;line-height:1.6}
+@media (max-width:700px){.mdpaper{padding:22px 18px}}
+@media print{.mdpv .mdpvbar{display:none}}
+
+.mdpphr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mdpphr h2{margin:0 0 6px}
+.mdtools{flex:none;margin-right:-8px}
+.mdpupd{margin:0 0 10px!important}.mdpupd span{color:#4A5A63}.mdpupd b{font-weight:600;color:#111B22}
+.mdpph .dchips{margin:0}
+
+.mdpvtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.mdpvtop .dchips{margin:0}.mdpvnote{margin:0 0 14px}
+.mdbtns{display:inline-flex;gap:8px;float:right;margin:-6px 0}
+.mddelb{color:#9B1C1C;border-color:#9B1C1C}.mddelb:hover{background:#FDECEC}
+.mdpph h2{margin:0 0 6px}
+
+.mdcrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-right:16px}
+.mdcrow .crumb{flex:1}
+.mdcrow .mdbtns{float:none;margin:6px 0}
+.mdcrow .btn[disabled]{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -3163,6 +3198,7 @@ window.addEventListener('hashchange',function(){ var m=document.getElementById('
 
 /* ---- My Docs / Watchlist / Prefs ---- */
 S.md={cols:[{id:'c0',name:'Default collection',def:true,open:false,items:[]}],ex:{},view:null,q:'',creating:false,sel:{},tab:'mine',n:1};
+function mdSeed(){ try{ var c=S.md.cols[0]; if(c.items.length||c.seeded) return; c.seeded=true; var n=0; (typeof listDocs==='function'?listDocs():[]).forEach(function(d){ if(n>=3||!d||d.isLocked) return; var tp=docTopics(d); if(!tp.length) return; c.items.push({doc:d.id,topics:tp.map(function(_,i){return i;})}); n++; }); c.open=true; }catch(x){} }
 function mdDef(){ for(var i=0;i<S.md.cols.length;i++) if(S.md.cols[i].def) return S.md.cols[i]; return S.md.cols[0]; }
 function mdHas(id){ return S.md.cols.some(function(c){return c.items.some(function(it){return it.doc===id;});}); }
 function mdCount(it){ var d=doc(it.doc); if(!d) return 0; var tp=docTopics(d); return it.topics.reduce(function(n,t){return n+1+(tp[t]?tp[t].kids.length:0);},0); }
@@ -3230,10 +3266,9 @@ document.addEventListener('keydown',function(e){
 document.addEventListener('click',function(e){ var m=document.getElementById('ncmodal'); if(m&&e.target===m) ncClose(); },true);
 window.addEventListener('hashchange',function(){ var m=document.getElementById('ncmodal'); if(m) m.remove(); });
 function mdPanel(){
-  var M=S.md, q=M.q.trim().toLowerCase();
+  mdSeed(); var M=S.md, q=M.q.trim().toLowerCase();
   var cols=M.cols.filter(function(c){return !q||c.name.toLowerCase().indexOf(q)>-1;});
-  var h='<aside class="mdside" aria-label="Collections"><div class="mdtabs" role="tablist"><button type="button" role="tab" class="mdtab" data-a="mdtab" data-t="mine" aria-selected="'+(M.tab==='mine')+'">My Collections</button><button type="button" role="tab" class="mdtab" data-a="mdtab" data-t="shared" aria-selected="'+(M.tab==='shared')+'">Shared with me</button></div>';
-  if(M.tab==='shared') return h+'<p class="note" style="padding:18px 14px">Nothing has been shared with you yet.</p></aside>';
+  var h='<aside class="mdside" aria-label="Collections"><div class="mdtabs" role="tablist"><button type="button" role="tab" class="mdtab" data-a="mdtab" data-t="mine" aria-selected="true">My Collections</button></div>';
   h+='<div class="mdfind"><label class="sr" for="mdq">Find collection</label><input id="mdq" type="text" value="'+esc(M.q)+'" placeholder="Find collection" autocomplete="off"><button type="button" class="mdgo" data-a="mdfind" aria-label="Find collection"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button></div>';
   h+='<button type="button" class="mdnew" data-a="mdnew"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Create New Collection</button>';
   cols.forEach(function(c){
@@ -3241,10 +3276,10 @@ function mdPanel(){
     h+='<div class="mdcol'+(c.open?' open':'')+'"><div class="mdch"><button type="button" class="mdcn" data-a="mdopen" data-id="'+c.id+'" aria-expanded="'+!!c.open+'"><span>'+esc(c.name)+(c.def?' <svg width="16" height="16" viewBox="0 0 24 24" fill="#00526F" stroke="#00526F" stroke-width="2" aria-label="Default"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>':'')+(n?' <b>('+n+')</b>':'')+'</span><svg class="mdchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
      +'<span class="menu-wrap"><button type="button" class="mddots" data-a="vmenu" data-n="'+mk+'" aria-haspopup="menu" aria-expanded="'+mo+'" aria-label="Options for '+esc(c.name)+'">⋮</button>'+(mo?'<div class="menu shm" role="menu" aria-label="Collection options">'+(c.def?'':'<button type="button" class="mi" role="menuitem" data-a="mddef" data-id="'+c.id+'">Set as default</button><button type="button" class="mi" role="menuitem" data-a="mddel" data-id="'+c.id+'">Delete collection</button>')+(c.def?'<span class="lbl" style="padding:8px 10px">This is your default collection</span>':'')+'</div>':'')+'</span></div>';
     if(c.open){ h+='<div class="mdbody">'+(c.items.length?c.items.map(function(it){ var d=doc(it.doc); if(!d) return ''; var tp=docTopics(d), pk='pub|'+c.id+'|'+it.doc, pex=!!M.ex[pk], allSel=it.topics.length&&it.topics.every(function(t){return M.sel['t|'+c.id+'|'+it.doc+'|'+t];});
-        var out='<div class="mdit mdpub'+(pex?' open':'')+'"><label class="mdck"><input type="checkbox" data-a="mdsel" data-k="'+esc(pk)+'"'+(allSel?' checked':'')+' aria-label="Select '+esc(d.title)+'"><span>'+esc(d.title)+' <b>('+mdCount(it)+')</b></span></label><button type="button" class="mdgoit" data-a="mdex" data-k="'+esc(pk)+'" aria-expanded="'+pex+'" aria-label="'+(pex?'Collapse ':'Expand ')+esc(d.title)+'"><svg class="mdchev2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>';
+        var out='<div class="mdit mdpub'+(pex?' open':'')+'"><div class="mdck"><input type="checkbox" data-a="mdsel" data-k="'+esc(pk)+'"'+(allSel?' checked':'')+' aria-label="Select '+esc(d.title)+'"><button type="button" class="mdpt" data-a="mdview" data-id="'+c.id+'" data-d="'+esc(it.doc)+'" title="Preview">'+esc(d.title)+' <b>('+mdCount(it)+')</b></button></div><button type="button" class="mdgoit" data-a="mdex" data-k="'+esc(pk)+'" aria-expanded="'+pex+'" aria-label="'+(pex?'Collapse ':'Expand ')+esc(d.title)+'"><svg class="mdchev2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>';
         if(pex) out+='<div class="mdtree">'+it.topics.map(function(t){ var tt=tp[t]; if(!tt) return ''; var tk='t|'+c.id+'|'+it.doc+'|'+t, ek='top|'+c.id+'|'+it.doc+'|'+t, tex=!!M.ex[ek], kn=tt.kids.length;
-          var r='<div class="mdit mdtop"><input class="mdcb" type="checkbox" id="mdc-'+esc(tk)+'" data-a="mdsel" data-k="'+esc(tk)+'"'+(M.sel[tk]?' checked':'')+' aria-label="Select '+esc(tt.title)+'"><a class="mdtl" href="#/doc/'+enc(it.doc)+'" data-a="mdgo" data-d="'+esc(it.doc)+'" data-t="'+t+'">'+esc(tt.title)+(kn?' ('+kn+')':'')+'</a>'+(kn?'<button type="button" class="mdgoit" data-a="mdex" data-k="'+esc(ek)+'" aria-expanded="'+tex+'" aria-label="'+(tex?'Collapse ':'Expand ')+esc(tt.title)+'"><svg class="mdchev2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>':'')+'</div>';
-          if(tex&&kn) r+='<div class="mdkids">'+tt.kids.map(function(k,j){ var kk='k|'+c.id+'|'+it.doc+'|'+t+'|'+j; return '<div class="mdit mdkid"><input class="mdcb" type="checkbox" data-a="mdsel" data-k="'+esc(kk)+'"'+(M.sel[kk]?' checked':'')+' aria-label="Select '+esc(k)+'"><a class="mdtl" href="#/doc/'+enc(it.doc)+'" data-a="mdgo" data-d="'+esc(it.doc)+'" data-t="'+t+'" data-c="'+j+'">'+esc(k)+'</a></div>'; }).join('')+'</div>';
+          var r='<div class="mdit mdtop"><input class="mdcb" type="checkbox" id="mdc-'+esc(tk)+'" data-a="mdsel" data-k="'+esc(tk)+'"'+(M.sel[tk]?' checked':'')+' aria-label="Select '+esc(tt.title)+'"><a class="mdtl" href="#/doc/'+enc(it.doc)+'" data-a="mdview" data-id="'+c.id+'" data-d="'+esc(it.doc)+'" data-t="'+t+'">'+esc(tt.title)+(kn?' ('+kn+')':'')+'</a>'+(kn?'<button type="button" class="mdgoit" data-a="mdex" data-k="'+esc(ek)+'" aria-expanded="'+tex+'" aria-label="'+(tex?'Collapse ':'Expand ')+esc(tt.title)+'"><svg class="mdchev2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>':'')+'</div>';
+          if(tex&&kn) r+='<div class="mdkids">'+tt.kids.map(function(k,j){ var kk='k|'+c.id+'|'+it.doc+'|'+t+'|'+j; return '<div class="mdit mdkid"><input class="mdcb" type="checkbox" data-a="mdsel" data-k="'+esc(kk)+'"'+(M.sel[kk]?' checked':'')+' aria-label="Select '+esc(k)+'"><a class="mdtl" href="#/doc/'+enc(it.doc)+'" data-a="mdview" data-id="'+c.id+'" data-d="'+esc(it.doc)+'" data-t="'+t+'" data-c="'+j+'">'+esc(k)+'</a></div>'; }).join('')+'</div>';
           return r; }).join('')+'</div>';
         return out;
       }).join(''):'<p class="note" style="padding:6px 14px 12px">No documents yet.</p>')+'</div>'; }
@@ -3252,13 +3287,32 @@ function mdPanel(){
   });
   return h+'</aside>';
 }
+function mdTargets(){ var M=S.md, by={}, order=[], v=M.view;
+  Object.keys(M.sel).forEach(function(k){ if(!M.sel[k]) return; var q=k.split('|'); if(q[0]!=='t'&&q[0]!=='k') return; var key=q[1]+'|'+q[2]; if(!by[key]){ by[key]={col:q[1],doc:q[2],topics:[]}; order.push(key); } if(by[key].topics.indexOf(+q[3])<0) by[key].topics.push(+q[3]); });
+  if(!order.length&&v){ var c=M.cols.filter(function(x){return x.id===v.col;})[0], it=c&&c.items.filter(function(x){return x.doc===v.doc;})[0]; if(it){ by[v.col+'|'+v.doc]={col:v.col,doc:v.doc,topics:v.t>=0?[v.t]:it.topics.slice()}; order.push(v.col+'|'+v.doc); } }
+  return order.map(function(k){return by[k];});
+}
+function mdTools(d){
+  var w=S.watch.indexOf(d.id)>-1, id=esc(d.id), ico=function(p){return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';};
+  function ib(act,label,path,extra){ return '<button type="button" class="tbtn ib" data-a="'+act+'" data-d="'+id+'" aria-label="'+label+'" data-tip="'+label+'"'+(extra||'')+'>'+ico(path)+'</button>'; }
+  return '<div class="dtool mdtools" role="group" aria-label="Document actions">'
+   +ib('mdwatch',w?'Stop watching':'Watch','<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"'+(w?' fill="currentColor"':'')+'/>',' aria-pressed="'+w+'"')
+   +ib('mdpdf1','Download PDF','<path d="M6 3h9l4 4v14H6z"/><path d="M9 14h6M9 17h4"/>')
+   +ib('mdshare','Copy link','<circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="m8.2 10.8 6.6-3.6M8.2 13.2l6.6 3.6"/>')
+   +ib('mdfb','Give feedback','<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')
+   +'</div>';
+}
 function mdMain(){
   var M=S.md, v=M.view, col=v&&M.cols.filter(function(c){return c.id===v.col;})[0], it=col&&col.items.filter(function(x){return x.doc===v.doc;})[0], d=it&&doc(it.doc);
   var selN=Object.keys(M.sel).filter(function(k){return M.sel[k]&&(k.indexOf('t|')===0||k.indexOf('k|')===0);}).length;
-  var h='<main class="mdmain" id="mdmain" tabindex="-1"><nav class="crumb" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">/</span><b>My Docs</b></nav><div class="mdbar">Collections'+(selN?'<button type="button" class="btn fill mdpdf" data-a="mdpdf">Download PDF ('+selN+')</button>':'')+'</div>';
-  if(d){ var tp=docTopics(d);
-    h+='<h2 class="mdt">'+esc(d.title)+'</h2><p class="note" style="margin:0 0 14px">'+esc(col.name)+' · '+mdCount(it)+' topic'+(mdCount(it)===1?'':'s')+' saved</p><ul class="mdtopics">'+it.topics.map(function(t){ if(!tp[t]) return ''; return '<li><a href="#/doc/'+enc(d.id)+'" data-a="mdgo" data-d="'+esc(d.id)+'" data-t="'+t+'"><b>'+esc(tp[t].title)+'</b>'+(tp[t].kids.length?'<span class="note">'+tp[t].kids.length+' subtopic'+(tp[t].kids.length===1?'':'s')+'</span>':'')+'</a></li>'; }).join('')+'</ul>'
-     +'<button type="button" class="btn ghost" data-a="mdrm" data-id="'+col.id+'" data-d="'+esc(d.id)+'" style="margin-top:14px">Remove from collection</button></main>';
+  var tgtN=selN||(d?1:0);
+  var selT=Object.keys(M.sel).filter(function(k){return M.sel[k]&&k.indexOf('t|')===0;}).length||selN;
+  var h='<main class="mdmain" id="mdmain" tabindex="-1"><div class="mdcrow"><nav class="crumb" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">/</span><b>My Docs</b></nav><span class="mdbtns"><button type="button" class="btn reg mddelb" data-a="mdseldel"'+(tgtN?'':' disabled')+'>Delete'+(selN?' ('+selT+')':'')+'</button><button type="button" class="btn fill mdpdf" data-a="mdpdf"'+(tgtN?'':' disabled')+'>Download PDF'+(selN?' ('+selN+')':'')+'</button></span></div><div class="mdbar">Collections</div>';
+  if(d){ var tp=docTopics(d), ver=S.dvv[d.id]||docVer(d), one=v.t>=0&&tp[v.t], list=one?[v.t]:it.topics.filter(function(t){return tp[t];});
+    h+='<div class="mdpv"><div class="mdpvtop">'+docChips(d)+mdTools(d)+'</div><p class="note mdpvnote">'+esc(col.name)+' · '+esc(d.title)+(one?' › '+esc(tp[v.t].title):'')+(one?' <button type="button" class="btn reg" data-a="mdview" data-id="'+col.id+'" data-d="'+esc(d.id)+'" style="margin-left:10px">Show all saved topics</button>':'')+'</p>'
+     +'<article class="mdpaper" aria-label="Preview of '+esc(d.title)+'"><header class="mdpph"><h2>'+esc(d.title)+'</h2><p class="mdpupd"><span>Updated:</span> <b>'+esc(docDate(d).txt.split(' ')[0])+'</b></p></header>'
+     +list.map(function(t){ return '<section class="mdpps"><h3>'+esc(tp[t].title)+'</h3><div class="art2 mdppb2">'+tp[t].html+'</div></section>'; }).join('')+'</article>'
+     +'<button type="button" class="btn ghost" data-a="mdrm" data-id="'+col.id+'" data-d="'+esc(d.id)+'" style="margin-top:14px">Remove from collection</button></div></main>';
     return h;
   }
   return h+'<h2 class="mdt">Welcome to My Docs</h2><p class="note" style="margin:0 0 22px;max-width:620px">With My Docs you can create a custom library with collection of topics specific to your needs.</p><p class="mdp">To add content to your collection, open the topic in the Publication view, and click the “Add to My Docs” icon.</p><p class="mdp">To create a PDF of one or more topics, select the topics in the collection and click the Download PDF button.</p></main>';
@@ -3813,14 +3867,25 @@ document.addEventListener('click',function(e){
     case 'mdnewx': S.md.creating=false; render(); break;
     case 'mdcreate': var nm=(($('#mdnn')||{}).value||'').trim(); if(!nm){ toast('Enter a name for the collection.'); var n2=$('#mdnn'); if(n2) n2.focus(); break; } S.md.cols.push({id:'c'+(S.md.n++),name:nm,open:true,items:[]}); S.md.creating=false; toast('Collection created'); render(); break;
     case 'mdopen': var oc=S.md.cols.filter(function(c){return c.id===t.getAttribute('data-id');})[0]; if(oc) oc.open=!oc.open; render(); break;
-    case 'mdsel': var sk=t.getAttribute('data-k'), sp=sk.split('|'), onv=!S.md.sel[sk]; (function(){ var col=S.md.cols.filter(function(c){return c.id===sp[1];})[0], it=col&&col.items.filter(function(x){return x.doc===sp[2];})[0], dd=doc(sp[2]); if(!it||!dd) { S.md.sel[sk]=onv; return; } var tp=docTopics(dd); function setT(tt,v){ S.md.sel['t|'+sp[1]+'|'+sp[2]+'|'+tt]=v; (tp[tt]?tp[tt].kids:[]).forEach(function(_,j){ S.md.sel['k|'+sp[1]+'|'+sp[2]+'|'+tt+'|'+j]=v; }); } if(sp[0]==='pub') it.topics.forEach(function(tt){ setT(tt,onv); }); else if(sp[0]==='t') setT(+sp[3],onv); else S.md.sel[sk]=onv; })(); render(); var sb=document.querySelector('[data-a=mdsel][data-k="'+sk+'"]'); if(sb) sb.focus(); break;
+    case 'mdsel': var sk=t.getAttribute('data-k'), sp=sk.split('|'), onv=!S.md.sel[sk]; (function(){ var col=S.md.cols.filter(function(c){return c.id===sp[1];})[0], it=col&&col.items.filter(function(x){return x.doc===sp[2];})[0], dd=doc(sp[2]); if(!it||!dd) { S.md.sel[sk]=onv; return; } var tp=docTopics(dd); function setT(tt,v){ S.md.sel['t|'+sp[1]+'|'+sp[2]+'|'+tt]=v; (tp[tt]?tp[tt].kids:[]).forEach(function(_,j){ S.md.sel['k|'+sp[1]+'|'+sp[2]+'|'+tt+'|'+j]=v; }); } if(sp[0]==='pub') it.topics.forEach(function(tt){ setT(tt,onv); }); else if(sp[0]==='t') setT(+sp[3],onv); else { S.md.sel[sk]=onv; var kn=tp[+sp[3]]?tp[+sp[3]].kids.length:0, all=true; for(var q=0;q<kn;q++){ if(!S.md.sel['k|'+sp[1]+'|'+sp[2]+'|'+sp[3]+'|'+q]) all=false; } S.md.sel['t|'+sp[1]+'|'+sp[2]+'|'+sp[3]]=!!kn&&all; } })(); render(); var sb=document.querySelector('[data-a=mdsel][data-k="'+sk+'"]'); if(sb) sb.focus(); break;
     case 'mdex': var ek2=t.getAttribute('data-k'); S.md.ex[ek2]=!S.md.ex[ek2]; render(); var eb=document.querySelector('[data-a=mdex][data-k="'+ek2+'"]'); if(eb) eb.focus(); break;
-    case 'mdview': S.md.view={col:t.getAttribute('data-id'),doc:t.getAttribute('data-d')}; render(); var mm=$('#mdmain'); if(mm) mm.focus({preventScroll:true}); break;
+    case 'mdview': e.preventDefault(); S.md.view={col:t.getAttribute('data-id'),doc:t.getAttribute('data-d'),t:t.hasAttribute('data-t')?+t.getAttribute('data-t'):-1,c:t.hasAttribute('data-c')?+t.getAttribute('data-c'):-1}; render(); var mm=$('#mdmain'); if(mm) mm.focus({preventScroll:true}); break;
     case 'mdgo': e.preventDefault(); var gd=t.getAttribute('data-d'), gs=dvState(gd); gs.t=+t.getAttribute('data-t'); gs.c=+(t.getAttribute('data-c')||-1); location.hash='#/doc/'+enc(gd); break;
     case 'mdrm': var rc=S.md.cols.filter(function(c){return c.id===t.getAttribute('data-id');})[0]; if(rc){ rc.items=rc.items.filter(function(x){return x.doc!==t.getAttribute('data-d');}); } S.md.view=null; toast('Removed from collection'); render(); break;
     case 'mddef': S.md.cols.forEach(function(c){ c.def=c.id===t.getAttribute('data-id'); }); closeMenus(); toast('Default collection changed'); render(); break;
     case 'mddel': S.md.cols=S.md.cols.filter(function(c){return c.id!==t.getAttribute('data-id');}); S.md.view=null; closeMenus(); toast('Collection deleted'); render(); break;
-    case 'mdpdf': toast('PDF download is not part of this prototype.'); break;
+    case 'mdwatch': (function(){ var w=t.getAttribute('data-d'), j=S.watch.indexOf(w); if(j>-1){ S.watch.splice(j,1); toast('Stopped watching. Removed from My watchlist.'); } else { S.watch.push(w); toast('Watching. Added to My watchlist.'); } render(); var b=document.querySelector('[data-a=mdwatch]'); if(b) b.focus(); })(); break;
+    case 'mdpdf1': genPdf(t.getAttribute('data-d'),t); break;
+    case 'mdshare': (function(){ var u=location.href.split('#')[0]+'#/doc/'+enc(t.getAttribute('data-d')); try{ navigator.clipboard.writeText(u).then(function(){toast('Link copied.');},function(){toast('Copy is blocked here. Copy the address bar link instead.');}); }catch(x){ toast('Copy is blocked here. Copy the address bar link instead.'); } })(); break;
+    case 'mdfb': location.hash='#/doc/'+enc(t.getAttribute('data-d')); setTimeout(function(){ var f=$('#fb'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'}); },350); break;
+    case 'mdseldel': (function(){ var n=0, T=mdTargets();
+      T.forEach(function(g){ var c=S.md.cols.filter(function(x){return x.id===g.col;})[0], it=c&&c.items.filter(function(x){return x.doc===g.doc;})[0]; if(!it) return; g.topics.forEach(function(tt){ var ix=it.topics.indexOf(tt); if(ix>-1){ it.topics.splice(ix,1); n++; } }); });
+      S.md.cols.forEach(function(c){ c.items=c.items.filter(function(it){ return it.topics.length; }); });
+      S.md.sel={}; S.md.view=null; toast(n?(n+(n===1?' topic':' topics')+' removed from your collections.'):'Select a topic to delete.'); render(); })(); break;
+    case 'mdpdf': (function(){ var T=mdTargets(); if(!T.length){ toast('Select a topic to download.'); return; }
+  var L=['#My Docs - selected topics','Hexagon Documentation Center',''];
+  T.forEach(function(g){ var d=doc(g.doc); if(!d) return; var tp=docTopics(d); L.push('#'+d.title); L.push(''); g.topics.sort(function(a,b){return a-b;}).forEach(function(i){ if(!tp[i]) return; L.push('#'+tp[i].title); wrapTxt(plain(tp[i].html),92).forEach(function(x){L.push(x);}); L.push(''); }); });
+  try{ var u=URL.createObjectURL(makePdf('My Docs',L)), a=document.createElement('a'); a.href=u; a.download='My-Docs-selected-topics.pdf'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(u);},4000); toast('PDF downloaded'); }catch(x){ toast('The PDF could not be generated. Please try again.'); } })(); break;
     case 'wlmail': S.wl.email=!S.wl.email; toast(S.wl.email?'Email notifications enabled':'Email notifications disabled'); render(); var wm=$('[data-a=wlmail]'); if(wm) wm.focus(); break;
     case 'wlsel': S.wl.sel[t.getAttribute('data-id')]=!S.wl.sel[t.getAttribute('data-id')]; break;
     case 'wlfind': S.wl.q=($('#wlq')||{}).value||''; render(); var wq=$('#wlq'); if(wq){ wq.focus(); } break;
