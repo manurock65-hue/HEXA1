@@ -1926,6 +1926,11 @@ body:has(#cookiebar) #toast{bottom:140px}
 .mdcrow .crumb{flex:1}
 .mdcrow .mdbtns{float:none;margin:6px 0}
 .mdcrow .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.fc-front{position:relative}
+.fc-arr{position:absolute;right:16px;bottom:14px;display:inline-flex;color:var(--brand);opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .25s;pointer-events:none}
+.fc:hover .fc-arr,.fc:focus-within .fc-arr{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fc-arr{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -2334,6 +2339,7 @@ function prowHtml(p){
   return '<div class="fc" data-n="'+esc(p.name)+'"><div class="fc-back" aria-hidden="true"></div>'
    +'<div class="fc-sheets" role="group" aria-label="Documents in '+nm+'" inert>'+sheets+'</div>'
    +'<div class="fc-front"><i class="fc-glare" aria-hidden="true"></i><span class="fc-logo">'+logo+'</span><span class="fc-name"><b><a href="'+href+'">'+nm+'</a></b></span>'+'<span class="fc-meta">'+nd+(nd===1?' document':' documents')+'</span>'
+   +'<span class="fc-arr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>'
    +'</div></div>';
 }
 function prodBody(){
