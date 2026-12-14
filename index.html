@@ -68,13 +68,13 @@ body.modal-open{overflow:hidden}
 .dockdd .scopebtn .sl{max-width:none}
 .mhead .mb{white-space:nowrap}
 .dockdd .scopebtn{border:1px solid #BFD3DC;border-radius:999px;padding:0 14px;min-height:40px;font-size:13.5px;background:#fff}
-.dockdd .scopemenu{top:auto;bottom:calc(100% + 8px);min-width:200px}
+.dockdd .scopemenu{top:auto;bottom:calc(100% + 8px);min-width:340px;max-width:calc(100vw - 32px)}
 .scopewrap{position:relative;flex:none;display:flex;align-self:stretch}
 .scopebtn{display:inline-flex;align-items:center;gap:8px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--brand);font-weight:600;font-size:14.5px;font-family:inherit;padding:0 12px 0 10px;min-height:48px;cursor:pointer;white-space:nowrap;border-radius:4px 0 0 4px}
 .scopebtn:hover{background:var(--tint)}
 .scopebtn[aria-expanded=true] svg{transform:rotate(180deg)}
 .scopebtn .sl{max-width:130px;overflow:hidden;text-overflow:ellipsis}
-.scopemenu{left:0;top:calc(100% + 12px);min-width:230px;max-height:340px;overflow:auto;z-index:80}
+.scopemenu{left:0;top:calc(100% + 12px);min-width:300px;max-width:calc(100vw - 32px);max-height:340px;overflow:auto;z-index:80}
 .scopemenu[hidden]{display:none}
 .srow .scopewrap{border:1px solid #9DBFCF;border-radius:4px;background:#fff}.srow .scopebtn{border-right:0;border-radius:4px}
 .sline{position:relative;z-index:25;width:100%;max-width:880px;margin-top:10px;display:flex;flex-wrap:wrap;align-items:stretch;gap:12px}
@@ -787,7 +787,7 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
   .slayout{grid-template-columns:1fr;gap:12px}.sfilters{display:none}.sfilters.open{display:flex}.fbtn{display:inline-flex;align-self:flex-start}
   .sline .askbtn{flex:1 1 100%;min-height:48px;font-size:15px}
   .scopebtn{padding:0 6px 0 4px;font-size:13.5px;gap:4px}.scopebtn .sl{max-width:84px}
-  .scopemenu{min-width:210px}
+  .scopemenu,.dockdd .scopemenu{min-width:0;width:min(300px,calc(100vw - 32px))}
   .sline .sbox>svg{margin:0 8px 0 10px}
   .ask.signed{grid-template-columns:1fr}
   .hist{position:absolute;left:0;top:0;bottom:0;width:290px;z-index:90;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25)}
@@ -1311,7 +1311,7 @@ section.blk.prodsec{padding-top:56px}
 .csi{display:inline-flex;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .csb:hover,.csb:focus-visible{background:#F4FBC9;border-color:#111B22;color:#111B22;box-shadow:0 2px 8px rgba(0,60,85,.15)}
 .csb:hover::before,.csb:focus-visible::before{transform:translateX(120%);transition:transform .7s ease}
-.csb:hover .csi,.csb:focus-visible .csi{transform:rotate(180deg) scale(1.25)}
+.csb:hover .csi,.csb:focus-visible .csi{transform:scale(1.2)}
 .csb:active{transform:scale(.96)}
 .csb:focus-visible{outline:3px solid #111B22;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.csb,.csi,.csb::before{transition:none!important}.csb:hover .csi,.csb:focus-visible .csi{transform:none}.csb:hover::before,.csb:focus-visible::before{transform:none;opacity:0}}
@@ -1917,12 +1917,12 @@ body:has(#cookiebar) #toast{bottom:140px}
 .mdpph .dchips{margin:0}
 
 .mdpvtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.mdpvtop .dchips{margin:0}.mdpvnote{margin:0 0 14px}
+.mdpvtop .dchips{margin:0}.mdpvnote{margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.mdnact{display:inline-flex;gap:8px;flex-wrap:wrap}.mdrmb{color:#9B1C1C}
 .mdbtns{display:inline-flex;gap:8px;float:right;margin:-6px 0}
 .mddelb{color:#9B1C1C;border-color:#9B1C1C}.mddelb:hover{background:#FDECEC}
 .mdpph h2{margin:0 0 6px}
 
-.mdcrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-right:16px}
+.mdcrow{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-right:16px}
 .mdcrow .crumb{flex:1}
 .mdcrow .mdbtns{float:none;margin:6px 0}
 .mdcrow .btn[disabled]{opacity:.45;cursor:not-allowed}
@@ -1931,6 +1931,18 @@ body:has(#cookiebar) #toast{bottom:140px}
 .fc-arr{position:absolute;right:16px;bottom:14px;display:inline-flex;color:var(--brand);opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .25s;pointer-events:none}
 .fc:hover .fc-arr,.fc:focus-within .fc-arr{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.fc-arr{transition:none;transform:none}}
+.phero .in{padding-top:28px;padding-bottom:28px}
+.scopemenu .mi{white-space:normal}
+
+.sumic .sl{stroke-dasharray:1;stroke-dashoffset:0}
+.sumic .ss{transform-box:fill-box;transform-origin:center}
+@keyframes sumLine{0%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}
+@keyframes sumStar{0%,100%{transform:scale(1) rotate(0)}40%{transform:scale(1.5) rotate(90deg)}70%{transform:scale(.85) rotate(90deg)}}
+.featsum:hover .sl,.featsum:focus-visible .sl,.csb:hover .sl,.csb:focus-visible .sl{animation:sumLine 1.5s ease-in-out infinite}
+.featsum:hover .sl2,.featsum:focus-visible .sl2,.csb:hover .sl2,.csb:focus-visible .sl2{animation-delay:.18s}
+.featsum:hover .sl3,.featsum:focus-visible .sl3,.csb:hover .sl3,.csb:focus-visible .sl3{animation-delay:.36s}
+.featsum:hover .ss,.featsum:focus-visible .ss,.csb:hover .ss,.csb:focus-visible .ss{animation:sumStar 1.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.sumic .sl,.sumic .ss{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2190,6 +2202,7 @@ function $(s,r){return (r||document).querySelector(s);}
 function enc(s){return encodeURIComponent(s);}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('show');},2600);}
 var CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function sumIc(c,s){s=s||16;return '<svg class="sumic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="sl sl1" pathLength="1" d="M3.2 9.2h7" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round"/><path class="sl sl2" pathLength="1" d="M3.2 13.6h11.4" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round"/><path class="sl sl3" pathLength="1" d="M3.2 18h8.2" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round"/><path class="ss" d="M18 1.6c.5 2.6 1.6 3.8 4.2 4.4-2.6.5-3.7 1.7-4.2 4.3-.5-2.6-1.7-3.8-4.3-4.3 2.6-.6 3.8-1.8 4.3-4.4z" fill="'+c+'" stroke="'+c+'" stroke-width="1" stroke-linejoin="round"/></svg>';}
 function spark(c,s){s=s||16;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>';}
 function ic(d,c,s){s=s||20;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'#41524B')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';}
 function glyph(t,s){s=s||28;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="#13222B" opacity=".92"/><path d="M12 2v20M3 7l9 5 9-5" stroke="'+t+'" stroke-width="1.3" fill="none"/></svg>';}
@@ -2408,7 +2421,7 @@ function home(){
   return '<section class="hero">'+HEX+(S.ann===false?'':'<div class="annbar" role="region" aria-label="Announcement"><div class="annin"><span class="anni" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span><span class="annm"><span class="annt">New release</span><b>PC-DMIS 2026.1 is now available.</b><span class="anns">See what is new in this release: features, fixes and updated guides.</span></span><a class="annl" href="#/search?q=release%20notes">Read the release notes <span aria-hidden="true">→</span></a><button type="button" class="annx" data-a="annx" aria-label="Dismiss announcement">✕</button></div></div>')+'<div class="wrap in"><h1>How can we help?</h1><p style="font-size:17px;max-width:620px">Search Hexagon documentation or ask a question in plain language.</p>'+searchBox('')+'<p style="font-size:14px;margin-top:6px">Search finds documents. Ask AI writes an answer and links to its sources.</p></div></section>'
    +strip+viewedHtml()
    +'<div class="hexglow" aria-hidden="true"></div>'
-   +'<section class="wrap blk featsec" aria-label="Featured guide"><div class="feat"><div class="featcard"><button type="button" class="featsum" data-a="rsum" data-id="p:PC-DMIS:Getting started:2026.1" aria-label="Summarize: Getting started with PC-DMIS 2026.1" title="Summarize with AI">'+spark('currentColor',18)+'</button><span class="featthumb" aria-hidden="true"><svg class="fthex" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><defs><pattern id="fh" width="40" height="69" patternUnits="userSpaceOnUse"><path d="M20 0 40 11.5v23L20 46 0 34.5v-23zM20 46v23" fill="none" stroke="#fff" stroke-opacity=".22"/></pattern></defs><rect width="200" height="120" fill="url(#fh)"/></svg><span class="featpage"><i class="fp1"></i><i class="fp2"></i><i class="fp3"></i><i class="fp3 s"></i><i class="fp3 s2"></i><b>PDF</b></span></span>'
+   +'<section class="wrap blk featsec" aria-label="Featured guide"><div class="feat"><div class="featcard"><button type="button" class="featsum" data-a="rsum" data-id="p:PC-DMIS:Getting started:2026.1" aria-label="Summarize: Getting started with PC-DMIS 2026.1" title="Summarize with AI">'+sumIc('currentColor',24)+'</button><span class="featthumb" aria-hidden="true"><svg class="fthex" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice"><defs><pattern id="fh" width="40" height="69" patternUnits="userSpaceOnUse"><path d="M20 0 40 11.5v23L20 46 0 34.5v-23zM20 46v23" fill="none" stroke="#fff" stroke-opacity=".22"/></pattern></defs><rect width="200" height="120" fill="url(#fh)"/></svg><span class="featpage"><i class="fp1"></i><i class="fp2"></i><i class="fp3"></i><i class="fp3 s"></i><i class="fp3 s2"></i><b>PDF</b></span></span>'
    +'<span class="feattx"><h2 class="featt"><a class="featl" href="#/search?q=getting%20started">Getting started with PC-DMIS 2026.1 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></h2><p class="featd">Install, license and run your first measurement routine. This guide covers system requirements, setup and the first steps in PC-DMIS 2026.1.</p>'
    +'<span class="featm"><span class="featb">PDF guide</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>48 pages</span><i aria-hidden="true">•</i><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Updated Nov 27, 2026</span></span></span></div>'
    +'<a class="featstrip" href="#/search?q=release%20notes"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Check out the latest Hexagon features and updates</span><b>See release notes <span aria-hidden="true">→</span></b></a></div></section>'
@@ -2460,7 +2473,7 @@ function resCard(d){
   var isArt=docSrc(d)==='Articles';
   if(isArt) FIC=sIc('Articles',22); else if(!ispdf) FIC=sIc('Documentation',22);
   var rmin=Math.max(2,Math.round(plain(docSections(d).map(function(x){return x[1];}).join(' ')).split(' ').length/200));
-  return '<div class="card res rc '+(isArt?'src-art':'src-doc')+'"><div class="rctop">'+srcPill(d)+'<span class="tag">'+esc(d.prod)+'</span>'+(isArt?'':'<span class="dtb fp">Full Publication</span>')+(isArt?'':'<span class="fmtb '+(ispdf?'pdf':'html')+'">'+ff+'</span>')+'<span class="rck">'+esc(d.kind)+'</span><span class="rcr"><button type="button" class="csb" data-a="rsum" data-id="'+esc(d.id)+'" aria-haspopup="dialog" aria-label="Summarize: '+esc(d.title)+'"><span class="csi" aria-hidden="true">'+spark('currentColor',14)+'</span><span class="cst">Summarize</span></button>'+vm
+  return '<div class="card res rc '+(isArt?'src-art':'src-doc')+'"><div class="rctop">'+srcPill(d)+'<span class="tag">'+esc(d.prod)+'</span>'+(isArt?'':'<span class="dtb fp">Full Publication</span>')+(isArt?'':'<span class="fmtb '+(ispdf?'pdf':'html')+'">'+ff+'</span>')+'<span class="rck">'+esc(d.kind)+'</span><span class="rcr"><button type="button" class="csb" data-a="rsum" data-id="'+esc(d.id)+'" aria-haspopup="dialog" aria-label="Summarize: '+esc(d.title)+'"><span class="csi" aria-hidden="true">'+sumIc('currentColor',15)+'</span><span class="cst">Summarize</span></button>'+vm
    +(function(inmd){ return '<button type="button" class="bmi" data-a="libbm" data-id="'+esc(d.id)+'" aria-pressed="'+inmd+'" aria-haspopup="'+(inmd?'false':'dialog')+'" aria-label="'+(inmd?'Saved in My Docs. Open My Docs: ':'Add to My Docs: ')+esc(d.title)+'" title="'+(inmd?'Saved in My Docs':'Add to My Docs')+'">'+BMI.replace('FILL',inmd?'currentColor':'none')+'</button>'; })(mdHas(d.id))+'</span></div>'
    +'<a class="rca" href="#/doc/'+d.id+'"><span class="rcic '+(isArt?'art':ispdf?'pdf':'html')+'" aria-hidden="true">'+FIC+'</span><span class="rcbody"><b>'+esc(d.title)+'</b><p>'+esc(d.sum)+'</p><span class="rcu">'+(isArt?rmin+' min read · ':'')+'Last updated '+dt.txt+'</span></span></a>'
    +'</div>';
@@ -3245,19 +3258,23 @@ document.addEventListener('keydown',function(e){
 document.addEventListener('click',function(e){ var m=document.getElementById('mdmodal'); if(m&&e.target===m) mdmClose(); },true);
 window.addEventListener('hashchange',function(){ var m=document.getElementById('mdmodal'); if(m){ m.remove(); MDM=null; } });
 var NCRET=null;
-function openNewCol(){
-  if(document.getElementById('ncmodal')) return; NCRET=document.activeElement;
+var NCREN=null;
+function openNewCol(rid){
+  if(document.getElementById('ncmodal')) return; NCRET=document.activeElement; NCREN=rid||null; var rc=rid&&S.md.cols.filter(function(c){return c.id===rid;})[0];
   var m=document.createElement('div'); m.id='ncmodal'; m.className='lgback';
-  m.innerHTML='<div class="lgbox mdbox" role="dialog" aria-modal="true" aria-labelledby="nct"><div class="lgh"><h2 id="nct" class="lgtitle" style="margin:0;font-size:24px">Create new collection</h2><button type="button" class="lgx" data-a="ncclose" aria-label="Close">✕</button></div>'
-   +'<label for="ncname" class="mdlbl">Collection name</label><input id="ncname" class="mdnm" type="text" maxlength="40" placeholder="Enter collection name" autocomplete="off">'
-   +'<label class="mdrad" style="margin-top:16px"><input type="checkbox" id="ncdef"><span style="font-weight:400">Mark as Default</span></label>'
-   +'<div class="fbact" style="justify-content:flex-end;margin-top:22px"><button type="button" class="btn ghost" data-a="ncclose" style="min-width:110px">Cancel</button><button type="button" class="btn fill" data-a="ncok" style="min-width:120px">Create</button></div></div>';
-  document.body.appendChild(m); document.getElementById('ncname').focus();
+  m.innerHTML='<div class="lgbox mdbox" role="dialog" aria-modal="true" aria-labelledby="nct"><div class="lgh"><h2 id="nct" class="lgtitle" style="margin:0;font-size:24px">'+(rc?'Rename collection':'Create new collection')+'</h2><button type="button" class="lgx" data-a="ncclose" aria-label="Close">✕</button></div>'
+   +'<label for="ncname" class="mdlbl">Collection name</label><input id="ncname" class="mdnm" type="text" maxlength="40" placeholder="Enter collection name" autocomplete="off" value="'+(rc?esc(rc.name):'')+'">'
+   +(rc?'':'<label class="mdrad" style="margin-top:16px"><input type="checkbox" id="ncdef"><span style="font-weight:400">Mark as Default</span></label>')
+   +'<div class="fbact" style="justify-content:flex-end;margin-top:22px"><button type="button" class="btn ghost" data-a="ncclose" style="min-width:110px">Cancel</button><button type="button" class="btn fill" data-a="ncok" style="min-width:120px">'+(rc?'Save':'Create')+'</button></div></div>';
+  document.body.appendChild(m); var ni=document.getElementById('ncname'); ni.focus(); if(rc) ni.select();
 }
-function ncClose(){ var m=document.getElementById('ncmodal'); if(m) m.remove(); if(NCRET&&document.body.contains(NCRET)) NCRET.focus(); }
+function ncClose(){ NCREN=null; var m=document.getElementById('ncmodal'); if(m) m.remove(); if(NCRET&&document.body.contains(NCRET)) NCRET.focus(); }
 function ncOk(){
   var inp=document.getElementById('ncname'); if(!inp) return; var nm=inp.value.trim();
   if(!nm){ toast('Enter a name for the collection.'); inp.focus(); return; }
+  if(NCREN){ var cur=S.md.cols.filter(function(c){return c.id===NCREN;})[0];
+    if(S.md.cols.some(function(c){return c!==cur&&c.name.toLowerCase()===nm.toLowerCase();})){ toast('A collection with this name already exists.'); inp.focus(); return; }
+    if(cur) cur.name=nm; NCREN=null; ncClose(); closeMenus(); toast('Collection renamed'); render(); return; }
   if(S.md.cols.some(function(c){return c.name.toLowerCase()===nm.toLowerCase();})){ toast('A collection with this name already exists.'); inp.focus(); return; }
   var col={id:'c'+(S.md.n++),name:nm,open:true,items:[]}; S.md.cols.push(col);
   if(document.getElementById('ncdef').checked) S.md.cols.forEach(function(c){ c.def=(c===col); });
@@ -3280,9 +3297,9 @@ function mdPanel(){
   cols.forEach(function(c){
     var n=c.items.reduce(function(a,it){return a+mdCount(it);},0), mk='mdc:'+c.id, mo=S.menu===mk;
     h+='<div class="mdcol'+(c.open?' open':'')+'"><div class="mdch"><button type="button" class="mdcn" data-a="mdopen" data-id="'+c.id+'" aria-expanded="'+!!c.open+'"><span>'+esc(c.name)+(c.def?' <svg width="16" height="16" viewBox="0 0 24 24" fill="#00526F" stroke="#00526F" stroke-width="2" aria-label="Default"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>':'')+(n?' <b>('+n+')</b>':'')+'</span><svg class="mdchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
-     +'<span class="menu-wrap"><button type="button" class="mddots" data-a="vmenu" data-n="'+mk+'" aria-haspopup="menu" aria-expanded="'+mo+'" aria-label="Options for '+esc(c.name)+'">⋮</button>'+(mo?'<div class="menu shm" role="menu" aria-label="Collection options">'+(c.def?'':'<button type="button" class="mi" role="menuitem" data-a="mddef" data-id="'+c.id+'">Set as default</button><button type="button" class="mi" role="menuitem" data-a="mddel" data-id="'+c.id+'">Delete collection</button>')+(c.def?'<span class="lbl" style="padding:8px 10px">This is your default collection</span>':'')+'</div>':'')+'</span></div>';
+     +'<span class="menu-wrap"><button type="button" class="mddots" data-a="vmenu" data-n="'+mk+'" aria-haspopup="menu" aria-expanded="'+mo+'" aria-label="Options for '+esc(c.name)+'">⋮</button>'+(mo?'<div class="menu shm" role="menu" aria-label="Collection options"><button type="button" class="mi" role="menuitem" data-a="mdren" data-id="'+c.id+'">Rename</button>'+(c.def?'':'<button type="button" class="mi" role="menuitem" data-a="mddef" data-id="'+c.id+'">Set as default</button><button type="button" class="mi" role="menuitem" data-a="mddel" data-id="'+c.id+'">Delete collection</button>')+(c.def?'<span class="lbl" style="padding:8px 10px">This is your default collection</span>':'')+'</div>':'')+'</span></div>';
     if(c.open){ h+='<div class="mdbody">'+(c.items.length?c.items.map(function(it){ var d=doc(it.doc); if(!d) return ''; var tp=docTopics(d), pk='pub|'+c.id+'|'+it.doc, pex=!!M.ex[pk], allSel=it.topics.length&&it.topics.every(function(t){return M.sel['t|'+c.id+'|'+it.doc+'|'+t];});
-        var out='<div class="mdit mdpub'+(pex?' open':'')+'"><div class="mdck"><input type="checkbox" data-a="mdsel" data-k="'+esc(pk)+'"'+(allSel?' checked':'')+' aria-label="Select '+esc(d.title)+'"><button type="button" class="mdpt" data-a="mdview" data-id="'+c.id+'" data-d="'+esc(it.doc)+'" title="Preview">'+esc(d.title)+' <b>('+mdCount(it)+')</b></button></div><button type="button" class="mdgoit" data-a="mdex" data-k="'+esc(pk)+'" aria-expanded="'+pex+'" aria-label="'+(pex?'Collapse ':'Expand ')+esc(d.title)+'"><svg class="mdchev2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>';
+        var out='<div class="mdit mdpub'+(pex?' open':'')+'"><div class="mdck"><button type="button" class="mdpt" data-a="mdview" data-id="'+c.id+'" data-d="'+esc(it.doc)+'" title="Preview">'+esc(d.title)+' <b>('+mdCount(it)+')</b></button></div><button type="button" class="mdgoit" data-a="mdex" data-k="'+esc(pk)+'" aria-expanded="'+pex+'" aria-label="'+(pex?'Collapse ':'Expand ')+esc(d.title)+'"><svg class="mdchev2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>';
         if(pex) out+='<div class="mdtree">'+it.topics.map(function(t){ var tt=tp[t]; if(!tt) return ''; var tk='t|'+c.id+'|'+it.doc+'|'+t, ek='top|'+c.id+'|'+it.doc+'|'+t, tex=!!M.ex[ek], kn=tt.kids.length;
           var r='<div class="mdit mdtop"><input class="mdcb" type="checkbox" id="mdc-'+esc(tk)+'" data-a="mdsel" data-k="'+esc(tk)+'"'+(M.sel[tk]?' checked':'')+' aria-label="Select '+esc(tt.title)+'"><a class="mdtl" href="#/doc/'+enc(it.doc)+'" data-a="mdview" data-id="'+c.id+'" data-d="'+esc(it.doc)+'" data-t="'+t+'">'+esc(tt.title)+(kn?' ('+kn+')':'')+'</a>'+(kn?'<button type="button" class="mdgoit" data-a="mdex" data-k="'+esc(ek)+'" aria-expanded="'+tex+'" aria-label="'+(tex?'Collapse ':'Expand ')+esc(tt.title)+'"><svg class="mdchev2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>':'')+'</div>';
           if(tex&&kn) r+='<div class="mdkids">'+tt.kids.map(function(k,j){ var kk='k|'+c.id+'|'+it.doc+'|'+t+'|'+j; return '<div class="mdit mdkid"><input class="mdcb" type="checkbox" data-a="mdsel" data-k="'+esc(kk)+'"'+(M.sel[kk]?' checked':'')+' aria-label="Select '+esc(k)+'"><a class="mdtl" href="#/doc/'+enc(it.doc)+'" data-a="mdview" data-id="'+c.id+'" data-d="'+esc(it.doc)+'" data-t="'+t+'" data-c="'+j+'">'+esc(k)+'</a></div>'; }).join('')+'</div>';
@@ -3295,15 +3312,15 @@ function mdPanel(){
 }
 function mdTargets(){ var M=S.md, by={}, order=[], v=M.view;
   Object.keys(M.sel).forEach(function(k){ if(!M.sel[k]) return; var q=k.split('|'); if(q[0]!=='t'&&q[0]!=='k') return; var key=q[1]+'|'+q[2]; if(!by[key]){ by[key]={col:q[1],doc:q[2],topics:[]}; order.push(key); } if(by[key].topics.indexOf(+q[3])<0) by[key].topics.push(+q[3]); });
-  if(!order.length&&v){ var c=M.cols.filter(function(x){return x.id===v.col;})[0], it=c&&c.items.filter(function(x){return x.doc===v.doc;})[0]; if(it){ by[v.col+'|'+v.doc]={col:v.col,doc:v.doc,topics:v.t>=0?[v.t]:it.topics.slice()}; order.push(v.col+'|'+v.doc); } }
+  if(!order.length&&v&&v.t>=0){ var c=M.cols.filter(function(x){return x.id===v.col;})[0], it=c&&c.items.filter(function(x){return x.doc===v.doc;})[0]; if(it){ by[v.col+'|'+v.doc]={col:v.col,doc:v.doc,topics:v.t>=0?[v.t]:it.topics.slice()}; order.push(v.col+'|'+v.doc); } }
   return order.map(function(k){return by[k];});
 }
-function mdTools(d){
+function mdTools(d,one){
   var w=S.watch.indexOf(d.id)>-1, id=esc(d.id), ico=function(p){return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';};
   function ib(act,label,path,extra){ return '<button type="button" class="tbtn ib" data-a="'+act+'" data-d="'+id+'" aria-label="'+label+'" data-tip="'+label+'"'+(extra||'')+'>'+ico(path)+'</button>'; }
   return '<div class="dtool mdtools" role="group" aria-label="Document actions">'
    +ib('mdwatch',w?'Stop watching':'Watch','<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"'+(w?' fill="currentColor"':'')+'/>',' aria-pressed="'+w+'"')
-   +ib('mdpdf1','Download PDF','<path d="M6 3h9l4 4v14H6z"/><path d="M9 14h6M9 17h4"/>')
+   +(one?ib('mdpdf','Download PDF','<path d="M6 3h9l4 4v14H6z"/><path d="M9 14h6M9 17h4"/>'):'')
    +ib('mdshare','Copy link','<circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="m8.2 10.8 6.6-3.6M8.2 13.2l6.6 3.6"/>')
    +ib('mdfb','Give feedback','<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')
    +'</div>';
@@ -3311,26 +3328,27 @@ function mdTools(d){
 function mdMain(){
   var M=S.md, v=M.view, col=v&&M.cols.filter(function(c){return c.id===v.col;})[0], it=col&&col.items.filter(function(x){return x.doc===v.doc;})[0], d=it&&doc(it.doc);
   var selN=Object.keys(M.sel).filter(function(k){return M.sel[k]&&(k.indexOf('t|')===0||k.indexOf('k|')===0);}).length;
-  var tgtN=selN||(d?1:0);
+  var tgtN=selN||(d&&v.t>=0?1:0);
   var selT=Object.keys(M.sel).filter(function(k){return M.sel[k]&&k.indexOf('t|')===0;}).length||selN;
-  var h='<main class="mdmain" id="mdmain" tabindex="-1"><div class="mdcrow"><nav class="crumb" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">/</span><b>My Docs</b></nav><span class="mdbtns"><button type="button" class="btn reg mddelb" data-a="mdseldel"'+(tgtN?'':' disabled')+'>Delete'+(selN?' ('+selT+')':'')+'</button><button type="button" class="btn fill mdpdf" data-a="mdpdf"'+(tgtN?'':' disabled')+'>Download PDF'+(selN?' ('+selN+')':'')+'</button></span></div><div class="mdbar">Collections</div>';
+  var h='<main class="mdmain" id="mdmain" tabindex="-1"><div class="mdcrow"><nav class="crumb" aria-label="Breadcrumb"><a href="#/">Home</a><span aria-hidden="true">/</span><b>My Docs</b></nav>'+(tgtN?'<span class="mdbtns"><button type="button" class="btn reg mddelb" data-a="mdseldel">Delete'+(selN?' ('+selT+')':'')+'</button><button type="button" class="btn fill mdpdf" data-a="mdpdf">Download PDF'+(selN?' ('+selN+')':'')+'</button></span>':'')+'</div><div class="mdbar">Collections</div>';
   if(d){ var tp=docTopics(d), ver=S.dvv[d.id]||docVer(d), one=v.t>=0&&tp[v.t], list=one?[v.t]:it.topics.filter(function(t){return tp[t];});
-    h+='<div class="mdpv"><div class="mdpvtop">'+docChips(d)+mdTools(d)+'</div><p class="note mdpvnote">'+esc(col.name)+' · '+esc(d.title)+(one?' › '+esc(tp[v.t].title):'')+(one?' <button type="button" class="btn reg" data-a="mdview" data-id="'+col.id+'" data-d="'+esc(d.id)+'" style="margin-left:10px">Show all saved topics</button>':'')+'</p>'
+    h+='<div class="mdpv"><div class="mdpvtop">'+docChips(d)+mdTools(d,one)+'</div><p class="note mdpvnote">'+esc(col.name)+' · '+esc(d.title)+(one?' › '+esc(tp[v.t].title):'')+'<span class="mdnact">'+(one?'<button type="button" class="btn reg" data-a="mdview" data-id="'+col.id+'" data-d="'+esc(d.id)+'">Show all saved topics</button>':'')+'<button type="button" class="btn ghost mdrmb" data-a="'+(one?'mdseldel':'mdrm')+'" data-id="'+col.id+'" data-d="'+esc(d.id)+'">Remove from collection</button></span></p>'
      +'<article class="mdpaper" aria-label="Preview of '+esc(d.title)+'"><header class="mdpph"><h2>'+esc(d.title)+'</h2><p class="mdpupd"><span>Updated:</span> <b>'+esc(docDate(d).txt.split(' ')[0])+'</b></p></header>'
      +list.map(function(t){ return '<section class="mdpps"><h3>'+esc(tp[t].title)+'</h3><div class="art2 mdppb2">'+tp[t].html+'</div></section>'; }).join('')+'</article>'
-     +'<button type="button" class="btn ghost" data-a="mdrm" data-id="'+col.id+'" data-d="'+esc(d.id)+'" style="margin-top:14px">Remove from collection</button></div></main>';
+     +'</div></main>';
     return h;
   }
   return h+'<h2 class="mdt">Welcome to My Docs</h2><p class="note" style="margin:0 0 22px;max-width:620px">With My Docs you can create a custom library with collection of topics specific to your needs.</p><p class="mdp">To add content to your collection, open the topic in the Publication view, and click the “Add to My Docs” icon.</p><p class="mdp">To create a PDF of one or more topics, select the topics in the collection and click the Download PDF button.</p></main>';
 }
 function mydocsView(){
-  var pre='<div class="mdhead"><div class="wrap"><h1 class="mdh1">My Docs</h1></div></div>';
+  var pre=pageHero('My Docs');
   if(!S.signed) return pre+'<div class="wrap page"><div class="card" style="padding:22px;max-width:560px"><b>Sign in to use My Docs.</b><p style="margin:6px 0 14px;color:var(--muted)">Collections of topics are saved to your account.</p><button type="button" class="btn fill" data-a="signin">Sign in</button></div></div>';
   return pre+'<div class="mdgrid">'+mdPanel()+mdMain()+'</div>';
 }
 S.wl={email:true,freq:'now',q:'',sel:{},act:'all'};
+function pageHero(t){ return '<section class="hero lhero phero">'+HEX+'<div class="wrap in"><h1 class="sr">'+esc(t)+'</h1>'+searchBox('',true,'all')+'</div></section>'; }
 function watchlistView(){
-  var pre='<div class="mdhead"><div class="wrap"><h1 class="mdh1">Manage Watchlist</h1></div></div>';
+  var pre=pageHero('Manage Watchlist');
   if(!S.signed) return pre+'<div class="wrap page"><div class="card" style="padding:22px;max-width:560px"><b>Sign in to see your watchlist.</b><p style="margin:6px 0 14px;color:var(--muted)">Documents you watch appear here and on the home page.</p><button type="button" class="btn fill" data-a="signin">Sign in</button></div></div>';
   var W=S.wl, q=W.q.trim().toLowerCase(), items=S.watch.map(doc).filter(Boolean).filter(function(d){return !q||d.title.toLowerCase().indexOf(q)>-1||d.prod.toLowerCase().indexOf(q)>-1;});
   var rows=items.length?'<ul class="wlrows">'+items.map(function(d){
@@ -3449,7 +3467,7 @@ function libInner(){
     }
     var ttl='<h3 class="lct">'+(lk?'<button type="button" class="lctl" data-a="lockdoc">'+esc(d.title)+'</button>':'<a class="lctl" href="#/doc/'+enc(d.id)+'">'+esc(d.title)+'</a>')+'</h3>';
     return '<li class="lci"><div class="card res lcx"><div class="lch">'+ttl
-     +'<span class="rcr">'+(lk?'':'<button type="button" class="csb" data-a="rsum" data-id="'+esc(d.id)+'" aria-haspopup="dialog" aria-label="Summarize: '+esc(d.title)+'"><span class="csi" aria-hidden="true">'+spark('currentColor',14)+'</span><span class="cst">Summarize</span></button>')
+     +'<span class="rcr">'+(lk?'':'<button type="button" class="csb" data-a="rsum" data-id="'+esc(d.id)+'" aria-haspopup="dialog" aria-label="Summarize: '+esc(d.title)+'"><span class="csi" aria-hidden="true">'+sumIc('currentColor',15)+'</span><span class="cst">Summarize</span></button>')
      +'<button type="button" class="bmi" data-a="libbm" data-id="'+esc(d.id)+'" aria-pressed="'+inmd+'" aria-haspopup="'+(inmd?'false':'dialog')+'" aria-label="'+(inmd?'Saved in My Docs. Open My Docs: ':'Add to My Docs: ')+esc(d.title)+'" title="'+(inmd?'Saved in My Docs':'Add to My Docs')+'">'+BMI.replace('FILL',inmd?'currentColor':'none')+'</button></span></div>'
      +'<p class="lcs">'+esc(d.sum)+'</p>'
      +'<div class="lcm2"><span class="lcd"><b>Last Updated:</b> '+esc(x.date)+'</span><div class="lcchips" role="group" aria-label="Document details">'
@@ -3466,7 +3484,7 @@ function libInner(){
 }
 function libScopeCur(){ var n=LIBS.prod.length; if(n===1&&SCOPES.indexOf(LIBS.prod[0])>-1) return {v:LIBS.prod[0],label:LIBS.prod[0],multi:false}; if(n>1) return {v:'all',label:n+' products',multi:true}; return {v:'all',label:'All products',multi:false}; }
 function libSyncScope(){ var w=$('.lhero .scopewrap'); if(!w) return; var c=libScopeCur(), hid=w.querySelector('input[type=hidden]'), sl=w.querySelector('.sl'), bt=w.querySelector('.scopebtn'); if(hid.value===c.v&&sl.textContent===c.label) return; hid.value=c.v; sl.textContent=c.label; bt.setAttribute('aria-label',bt.getAttribute('data-lbl')+': '+c.label); [].forEach.call(w.querySelectorAll('.mi'),function(m){ var on=!c.multi&&m.getAttribute('data-v')===c.v; m.classList.toggle('on',on); m.setAttribute('aria-selected',on); var k=m.querySelector('svg'); if(k) k.remove(); if(on) m.insertAdjacentHTML('beforeend',CHECK); }); }
-function libraryView(){ if(LIBS.keep) LIBS.keep=false; else LIBS.page=1; LIBS.tab='active'; setTimeout(libSyncScope,0); return '<section class="hero lhero">'+HEX+'<div class="wrap in"><h1>Library</h1><p>Browse every product, version and document type.</p>'+searchBox('',true,libScopeCur().v)+'</div></section><div id="libroot">'+libInner()+'</div>'; }
+function libraryView(){ if(LIBS.keep) LIBS.keep=false; else LIBS.page=1; LIBS.tab='active'; setTimeout(libSyncScope,0); return '<section class="hero lhero">'+HEX+'<div class="wrap in"><h1 class="sr">Library</h1>'+searchBox('',true,libScopeCur().v)+'</div></section><div id="libroot">'+libInner()+'</div>'; }
 function libRefresh(fid){ var r=$('#libroot'); if(!r) return; var ae=document.activeElement, id=fid||(ae&&ae.id), pos=ae&&ae.selectionStart; r.innerHTML=libInner(); libSyncScope(); if(id){ var e=document.getElementById(id); if(e){ e.focus(); try{ if(pos!=null&&e.setSelectionRange) e.setSelectionRange(pos,pos);}catch(x){} } } }
 function libToggle(g,v){ var i=LIBS[g].indexOf(v); if(i>-1) LIBS[g].splice(i,1); else LIBS[g].push(v); LIBS.page=1; }
 document.addEventListener('input',function(e){ var t=e.target; if(t&&t.id==='dps'){ var did=curDocId(); S.dps[did]=t.value; var rs=document.getElementById('dpsres'); if(rs) rs.innerHTML=dpsHtml(did); return; } if(t&&t.id==='fpq'){ S.fpq=t.value; var pos=t.selectionStart; render(); var n=document.getElementById('fpq'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(x){} } return; } if(!t.getAttribute||!t.getAttribute('data-lib')) return; var k=t.getAttribute('data-lib'); if(k==='q'||k==='pq'){ LIBS[k]=t.value; LIBS.page=1; libRefresh(); } });
@@ -3868,6 +3886,7 @@ document.addEventListener('click',function(e){
     case 'mdtab': S.md.tab=t.getAttribute('data-t'); render(); break;
     case 'mdfind': S.md.q=($('#mdq')||{}).value||''; render(); var mq=$('#mdq'); if(mq){ mq.focus(); } break;
     case 'mdnew': openNewCol(); break;
+    case 'mdren': closeMenus(); openNewCol(t.getAttribute('data-id')); break;
     case 'ncclose': ncClose(); break;
     case 'ncok': ncOk(); break;
     case 'mdnewx': S.md.creating=false; render(); break;
